@@ -109,7 +109,7 @@ cat <<CHECK
   $root/mac-shortcuts/commands
   Set Caps Lock to Hyper (Ctrl+Option+Command), tap for Escape.
   Use mac-shortcuts/Shortcut-Studio.html to restore aliases and hotkeys.
-  Put your Freshdesk ticket queue address in mac-shortcuts/commands/chrome/helpdesk.url.
+  Install Gmail, Helpdesk, X and YouTube as Chrome apps.
   Set Raycast dictation to a double-tap of right Command.
   Set Gemini's own shortcuts in Gemini Settings.
   Restore window layouts in one window manager. Configure Vimium.

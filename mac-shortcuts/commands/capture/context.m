@@ -30,7 +30,8 @@ int main(){@autoreleasepool{
  id focus=attr(source,@"AXFocusedUIElement");
  if([attr(focus,@"AXSubrole") isEqual:@"AXSecureTextField"])return 4;
  NSString *selection=attr(focus,@"AXSelectedText");
- BOOL chrome=[app.bundleIdentifier isEqual:@"com.google.Chrome"];
+ // Installed Chrome apps have IDs such as com.google.Chrome.app.abc
+ BOOL chrome=[app.bundleIdentifier isEqual:@"com.google.Chrome"]||[app.bundleIdentifier hasPrefix:@"com.google.Chrome.app."];
  NSString *url=@"",*title=@"";
  if(chrome){
   id win=attr(source,@"AXFocusedWindow");
