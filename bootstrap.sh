@@ -111,7 +111,7 @@ cat <<CHECK
   Use mac-shortcuts/Shortcut-Studio.html to restore aliases and hotkeys.
   Set Raycast dictation to a double-tap of right Command.
   Set Gemini's own shortcuts in Gemini Settings.
-  Restore window layouts in one window manager. Configure Vimium and Gmail.
+  Restore window layouts in one window manager. Configure Vimium.
   Grant Accessibility, screen recording and microphone access only as needed.
   Test the note preview on a public page and cancel before saving.
 CHECK

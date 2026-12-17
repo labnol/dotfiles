@@ -6,7 +6,6 @@ const CONTEXTS = [
   { id: EVERYWHERE, icon: 'finder' },
   { id: 'Chrome', icon: 'chrome' },
   { id: 'Vimium', icon: 'vimium' },
-  { id: 'Gmail', icon: 'gmail' },
   { id: 'Todoist', icon: 'todoist' },
   { id: 'Development', icon: 'vscode' },
 ];
@@ -72,7 +71,6 @@ const TIPS = {
   [WINDOWS]: 'Focus a window, then hold ⌃⌥. D F G are thirds. One row up, E R T are two thirds.',
   Chrome: 'Hyper E finds a tab from any app. ⇧⌘A does the same inside Chrome.',
   Vimium: 'Use these outside text fields.',
-  Gmail: 'Turn on keyboard shortcuts in Gmail settings. Use these outside the composer.',
   Todoist: 'Hyper N adds a task and Hyper S saves the page at once. Add Shift to open Todoist, or to write a note with the page.',
   'Capture & audio': 'Double-tap right ⌘ to dictate word for word. Hold fn to have Gemini tidy what you say.',
   'Web & files': 'Press ⌘ Space, type the alias, then Return.',
