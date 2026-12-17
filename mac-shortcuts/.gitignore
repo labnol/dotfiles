@@ -1,6 +1,5 @@
 /commands/capture/context
 /commands/capture/prompt
 /commands/media/utility
-/commands/media/voice
 __pycache__/
 .DS_Store

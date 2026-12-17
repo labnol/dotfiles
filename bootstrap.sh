@@ -89,13 +89,13 @@ if [ "$mode" != build-only ]; then
   fi
 fi
 if [ "$mode" = preview ]; then
-  echo 'Planned  build four native helpers and run mocked Todoist tests'
+  echo 'Planned  build three native helpers and run mocked Todoist tests'
 else
   /bin/sh mac-shortcuts/build.sh
-  for bin in capture/context capture/prompt media/utility media/voice; do
+  for bin in capture/context capture/prompt media/utility; do
     [ -x "mac-shortcuts/commands/$bin" ] || fail "Missing helper $bin"
   done
-  echo 'Built and checked four native helpers.'
+  echo 'Built and checked three native helpers.'
 fi
 echo 'Manual setup checklist'
 for app in Cursor Gemini Rex Snagit; do
@@ -112,6 +112,7 @@ cat <<CHECK
   Install Gmail, Helpdesk, X and YouTube as Chrome apps.
   Set Raycast dictation to a double-tap of right Command.
   Set Gemini's own shortcuts in Gemini Settings.
+  Set Quick Add to Hyper N and Quick Ramble to Hyper Shift N in Todoist.
   Restore window layouts in one window manager. Configure Vimium.
   Grant Accessibility, screen recording and microphone access only as needed.
   Test the note preview on a public page and cancel before saving.
