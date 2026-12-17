@@ -71,11 +71,6 @@ if [ "$mode" != build-only ]; then
   package cask google-chrome 'Google Chrome'
   package cask visual-studio-code 'Visual Studio Code'
   package cask todoist Todoist
-  if app_exists Magnet || app_exists RectanglePro || app_exists 'Rectangle Pro'; then
-    echo 'Window manager present. Skipping Rectangle to avoid conflicting shortcuts.'
-  else
-    package cask rectangle Rectangle
-  fi
   if [ "$extras" = yes ]; then
     package cask ghostty Ghostty
     package cask zed Zed
@@ -98,7 +93,7 @@ else
   echo 'Built and checked three native helpers.'
 fi
 echo 'Manual setup checklist'
-for app in Cursor Gemini Rex Snagit; do
+for app in Cursor Gemini Magnet Rex Snagit; do
   if ! app_exists "$app"; then echo "  Check or install $app separately if needed."; fi
 done
 cat <<CHECK
@@ -113,7 +108,7 @@ cat <<CHECK
   Set Raycast dictation to a double-tap of right Command.
   Set Gemini's own shortcuts in Gemini Settings.
   Set Quick Add to Hyper N and Quick Ramble to Hyper Shift N in Todoist.
-  Restore window layouts in one window manager. Configure Vimium.
+  Restore window layouts in Magnet. Configure Vimium.
   Grant Accessibility, screen recording and microphone access only as needed.
   Test the note preview on a public page and cancel before saving.
 CHECK
