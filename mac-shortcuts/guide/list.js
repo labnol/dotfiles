@@ -67,6 +67,7 @@ const sectionHtml = (title, rows) =>
 const sections = () => {
   const term = normalize($('search').value);
   if (term) return [['Search results', searchRows(term)]];
+  if (view.context === CAPTURES) return captureSections();
   const rows = rowsIn(view.context);
   const groups = [...Map.groupBy(rows, (row) => row.g)];
   if (view.context !== EVERYWHERE) return groups;
@@ -82,6 +83,15 @@ const renderList = (groups = sections()) => {
     ? groups.map(([title, rows]) => sectionHtml(title, rows)).join('')
     : '<p class="empty">No shortcut matches. Try an app name, an action such as “tab”, or an alias.</p>';
   showNotes();
+};
+
+// The Captures page on paper, with every note open
+const renderSheet = () => {
+  $('sheet').innerHTML = [
+    `<h2>Screenshots and captures</h2>${legendHtml()}<div class="board">${boardHtml(CAPTURES, OVERLAY)}</div>`,
+    ...captureSections().map(([title, rows]) => sectionHtml(title, rows)),
+  ].join('');
+  for (const details of $('sheet').querySelectorAll('details')) details.open = true;
 };
 
 const showNotes = () => {

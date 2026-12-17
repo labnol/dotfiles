@@ -4,7 +4,12 @@ const view = { context: EVERYWHERE, layer: 'Hyper', selected: null, held: null }
 
 const contextOf = (row) => (row.s === APP_REFERENCE ? row.g : EVERYWHERE);
 
-const rowsIn = (context) => BINDINGS.filter((row) => contextOf(row) === context);
+const captureSections = () => CAPTURE_TASKS.map(([title, ids]) => [title, ids.map(findRow)]);
+
+const rowsIn = (context) => {
+  if (context === CAPTURES) return captureSections().flatMap(([, rows]) => rows);
+  return BINDINGS.filter((row) => contextOf(row) === context);
+};
 
 /** A layer is what you hold or press first: "Hyper+Shift", "G >", or "" for a bare key. */
 const placeOf = (row) => {
@@ -18,12 +23,11 @@ const placeOf = (row) => {
   return { key, layer: MODIFIERS.filter((modifier) => held.includes(modifier)).join('+') };
 };
 
-const layersIn = (context) => [
-  ...Map.groupBy(
-    rowsIn(context).filter(placeOf),
-    (row) => placeOf(row).layer
-  ),
-];
+const layersIn = (context) => {
+  const rows = rowsIn(context).filter(placeOf);
+  if (context === CAPTURES) return [[OVERLAY, rows]];
+  return [...Map.groupBy(rows, (row) => placeOf(row).layer)];
+};
 
 const layerName = (layer) => {
   if (!layer) return 'No modifier';
@@ -32,22 +36,35 @@ const layerName = (layer) => {
 };
 
 const litKeys = (layer) => {
+  if (layer === OVERLAY) return OVERLAY_SETS.flatMap((set) => litKeys(set.layer));
   if (layer.endsWith(' >')) return [layer.slice(0, -2)];
   return layer.split('+').flatMap((key) => ({ Hyper: 'Caps', Cmd: ['Cmd', 'Right Cmd'] })[key] || key);
 };
 
-const keyHtml = ([key, width, legend = key], rows, lit) => {
+// Gestures such as both Command keys belong to no set, so they stay white
+const overlayColour = (key, row) =>
+  OVERLAY_SETS.find(({ layer }) => (row ? placeOf(row).layer === layer : litKeys(layer).includes(key)))?.colour;
+
+const holdHtml = (row) => `<em>${gestureOf(row.k)?.[0] || layerName(placeOf(row).layer)}</em>`;
+
+const keyHtml = ([key, width, legend = key], rows, layer) => {
   const row = rows.get(key);
-  const classes = ['key', lit.includes(key) && 'lit', legend !== key && 'wide', row && row === view.selected && 'chosen'];
+  const lit = litKeys(layer).includes(key) && !(row && layer === OVERLAY);
+  const classes = [
+    'key',
+    lit && 'lit',
+    legend !== key && 'wide',
+    row && row === view.selected && 'chosen',
+    layer === OVERLAY && overlayColour(key, row),
+  ];
   const attributes = `class="${classes.filter(Boolean).join(' ')}" style="--u:${width}"`;
   const hint = key === 'Caps' && !row ? '<small>Hold for Hyper, tap for Escape</small>' : '';
-  const label = `<b>${escapeHtml(row ? SYMBOLS[key] || legend : legend)}</b>${hint}`;
-  if (!row) return `<div ${attributes}>${label}</div>`;
-  const gesture = gestureOf(row.k);
+  if (!row) return `<div ${attributes}><b>${escapeHtml(legend)}</b>${hint}</div>`;
+  const label = `<b>${escapeHtml(SYMBOLS[key] || legend)}${layer === OVERLAY ? holdHtml(row) : ''}</b>`;
   const name = row.l || row.t.replace(/^(Switch to|Open|Go to) /, '');
   return [
-    `<button ${attributes} data-id="${escapeHtml(row.i)}" aria-label="${escapeHtml(`${legend}: ${row.t}`)}">`,
-    `${label}${pictureHtml(row)}<span>${gesture ? `<em>${gesture[0]}</em>` : ''}${escapeHtml(name)}</span></button>`,
+    `<button ${attributes} data-id="${escapeHtml(row.i)}" aria-label="${escapeHtml(`${row.k}: ${row.t}`)}">`,
+    `${label}${pictureHtml(row)}<span>${layer === GESTURES ? holdHtml(row) : ''}${escapeHtml(name)}</span></button>`,
   ].join('');
 };
 
@@ -58,20 +75,32 @@ const renderDock = () => {
   ).join('');
 };
 
+const boardHtml = (context, layer) => {
+  const [, shown] = layersIn(context).find(([name]) => name === layer);
+  const rows = new Map(shown.map((row) => [placeOf(row).key, row]));
+  return KEY_ROWS.map(
+    (keys) => `<div class="keyrow">${keys.map((key) => keyHtml(key, rows, layer)).join('')}</div>`
+  ).join('');
+};
+
+const legendHtml = () => {
+  const sets = OVERLAY_SETS.map(({ colour, name, hold }) => `<span class="${colour}">${name}</span> ${hold}`);
+  return `<p class="legend">${sets.join(' ')}</p>`;
+};
+
 const renderBoard = () => {
   const { context, layer } = view.held || view;
-  const layers = layersIn(context);
-  const rows = new Map(layers.find(([name]) => name === layer)[1].map((row) => [placeOf(row).key, row]));
-  const lit = litKeys(layer);
-  $('layers').innerHTML = layers
+  $('board').innerHTML = boardHtml(context, layer);
+  if (layer === OVERLAY) {
+    $('layers').innerHTML = legendHtml();
+    return;
+  }
+  $('layers').innerHTML = layersIn(context)
     .map(
       ([name, { length }]) =>
         `<button data-layer="${escapeHtml(name)}" aria-pressed="${name === layer}">${escapeHtml(layerName(name))} <small>${length}</small></button>`
     )
     .join('');
-  $('board').innerHTML = KEY_ROWS.map(
-    (keys) => `<div class="keyrow">${keys.map((key) => keyHtml(key, rows, lit)).join('')}</div>`
-  ).join('');
 };
 
 const renderReadout = () => {
@@ -85,11 +114,12 @@ const renderReadout = () => {
   $('readout').innerHTML = `${pictureHtml(row)}<strong>${escapeHtml(row.t)}</strong>${row.k ? keysHtml(row.k) : ''}${alias}<p>${escapeHtml(row.n)}</p>`;
 };
 
-// Switches app and layer if the row lives elsewhere
+// Switches app and layer if the row is not in the current one
 const selectRow = (row) => {
   view.selected = row;
-  view.context = contextOf(row);
-  view.layer = placeOf(row)?.layer ?? layersIn(view.context)[0][0];
+  if (!rowsIn(view.context).includes(row)) view.context = contextOf(row);
+  const layers = layersIn(view.context);
+  view.layer = (layers.find(([, rows]) => rows.includes(row)) || layers[0])[0];
   renderDock();
   renderBoard();
   renderReadout();

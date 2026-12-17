@@ -2,8 +2,11 @@ const APP_REFERENCE = 'App reference'; // Rows with this source only work inside
 
 const EVERYWHERE = 'Everywhere';
 
+const CAPTURES = 'Captures';
+
 const CONTEXTS = [
   { id: EVERYWHERE, icon: 'finder' },
+  { id: CAPTURES, icon: 'cleanshot' },
   { id: 'Chrome', icon: 'chrome' },
   { id: 'Vimium', icon: 'vimium' },
   { id: 'Todoist', icon: 'todoist' },
@@ -15,6 +18,22 @@ const PLAN = [
   ['Week 1', ['app.chrome', 'app.build', 'app.rex', 'app.term', 'application.claude']],
   ['Week 2', ['chrome.search-tabs', 'clipboard.history', 'todoist.quick-add', 'capture.save', 'gemini.speak']],
   ['Week 3', ['rect.D', 'rect.F', 'rect.G', 'gemini.share', 'gemini.mini']],
+];
+
+// The Captures page, grouped by what you want to do
+const CAPTURE_TASKS = [
+  ['Save or edit', ['Capture & audio.Shift+Cmd+4', 'Capture & audio.Shift+Cmd+5', 'media.snag', 'media.shot']],
+  ['Record', ['media.rec']],
+  ['Search or ask', ['siri.image', 'media.lens', 'Apps.Shift+Cmd+7', 'gemini.share']],
+  ['Copy text', ['Capture & audio.Shift+Cmd+O', 'media.ocr']],
+];
+
+const OVERLAY = 'Overlay'; // Layer that shows several modifier sets on one keyboard
+
+// The sets on the overlay. Colours are class names in style.css
+const OVERLAY_SETS = [
+  { layer: 'Hyper', colour: 'green', name: 'Green keys', hold: 'Hold Caps Lock' },
+  { layer: 'Shift+Cmd', colour: 'blue', name: 'Blue keys', hold: 'Hold Shift and Command' },
 ];
 
 const GESTURES = 'Gestures'; // Layer for shortcuts made of modifier keys alone, such as "Hold fn"
@@ -64,6 +83,8 @@ const KEY_ROWS = [
 ];
 
 const TIPS = {
+  'Save or edit': 'Copy to paste straight away. Use Snagit for bigger edits.',
+  'Search or ask': 'Siri and Lens find similar images. Gemini answers questions.',
   'Week 1': 'Use only these five until you stop thinking about them. If you reach for the Dock or ⌘Tab, go back and use the key.',
   'Week 2': 'Finding, saving and speaking.',
   'Week 3': 'Arrange windows, then ask Gemini about them.',

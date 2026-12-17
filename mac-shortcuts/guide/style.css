@@ -12,6 +12,8 @@
   --led: light-dark(#0f7a38, #4ade80);
   --on-led: light-dark(#fff, #06240f);
   --lit: light-dark(#e0f5e7, #12301d);
+  --blue: light-dark(#1d4ed8, #8ab4ff);
+  --blue-lit: light-dark(#e3ecff, #15264a);
   --warn: light-dark(#a33d12, #ff9d70);
   --key-edge: light-dark(#9ea5ae, #000);
 }
@@ -80,7 +82,7 @@ code { padding: 2px 7px; background: var(--cap-empty); font-family: ui-monospace
 
 /* Keyboard */
 .scroll { overflow-x: auto; border-radius: 16px; }
-#board { min-width: 1140px; padding: 10px; border-radius: 16px; background: var(--case); display: grid; gap: 6px; }
+.board { min-width: 1140px; padding: 10px; border-radius: 16px; background: var(--case); display: grid; gap: 6px; }
 .keyrow { display: flex; gap: 6px; }
 .key {
   flex: var(--u) 1 0;
@@ -113,6 +115,21 @@ button.key:active { transform: translateY(2px); box-shadow: none; }
 .key.lit { background: var(--lit); color: var(--led); }
 .key.lit::after { content: ''; position: absolute; top: 8px; right: 8px; width: 7px; height: 7px; border-radius: 50%; background: var(--led); }
 .key.chosen { outline: 3px solid var(--led); outline-offset: 0; }
+
+/* Captures page: both sets of held keys on one keyboard */
+button.key.green { background: var(--lit); }
+button.key.green em { color: var(--led); }
+.key.blue, button.key.blue { background: var(--blue-lit); }
+div.key.blue, button.key.blue em { color: var(--blue); }
+.key b em { width: fit-content; font-size: 10px; font-weight: 600; }
+.key.green .icon, .key.blue .icon { width: 32px; height: 32px; }
+button.key.green:hover, button.key.blue:hover { background: var(--cap); }
+div.key.blue::after { background: var(--blue); }
+.legend { padding: 4px 0; }
+.legend span { padding: 2px 8px; border-radius: 5px; font-weight: 600; }
+.legend .blue { margin-left: 14px; }
+.legend .green { background: var(--lit); color: var(--led); }
+.legend .blue { background: var(--blue-lit); color: var(--blue); }
 
 #readout { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 12px; min-height: 60px; padding: 10px 2px; }
 #readout p { color: var(--soft); }
@@ -185,8 +202,18 @@ dialog > form { display: flex; justify-content: space-between; align-items: cent
   body > header, #dock, #layers, #readout, footer, .star { display: none; }
   main { max-width: none; padding: 0; }
   .scroll { overflow: visible; }
-  #board { min-width: 0; gap: 4px; padding: 6px; margin-bottom: 4mm; break-inside: avoid; }
+  .board { min-width: 0; gap: 4px; padding: 6px; margin-bottom: 4mm; break-inside: avoid; }
   .keyrow { gap: 4px; }
+  #sheet { break-before: page; }
+  #sheet h2 { font-size: 15px; }
+  #sheet .board { margin-bottom: 2mm; }
+  #sheet .key { height: 52px; }
+  #sheet .key .icon { width: 22px; height: 22px; }
+  #sheet .key b em { font-size: 7.5px; }
+  #sheet .key.wide b { font-size: 9.5px; }
+  #sheet section h2 { font-size: 12px; }
+  #sheet .items { columns: 2; }
+  #sheet .item details p { padding: 0 0 4px 25px; font-size: 9px; }
   .key { height: 54px; font-size: 9px; }
   .key .icon { width: 26px; height: 26px; }
   .key .glyph { font-size: 19px; }
