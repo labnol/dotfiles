@@ -116,7 +116,7 @@ button.key:active { transform: translateY(2px); box-shadow: none; }
 .key.lit::after { content: ''; position: absolute; top: 8px; right: 8px; width: 7px; height: 7px; border-radius: 50%; background: var(--led); }
 .key.chosen { outline: 3px solid var(--led); outline-offset: 0; }
 
-/* Captures page: both sets of held keys on one keyboard */
+/* Captures page: both sets of held keys on one keyboard. The Windows sheet uses the legend too */
 button.key.green { background: var(--lit); }
 button.key.green em { color: var(--led); }
 .key.blue, button.key.blue { background: var(--blue-lit); }
@@ -156,6 +156,12 @@ section > header p { margin-top: 6px; color: var(--soft); font-size: 13px; }
 .recipe { display: flex; gap: 3px; height: 66px; padding: 4px; border-radius: 8px; background: var(--case); }
 .recipe span:not(.icon) { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; min-width: 0; border-radius: 5px; background: var(--cap); }
 .recipe .icon { width: 28px; height: 28px; }
+/* Three across, so left, centre and right two thirds share a row */
+.maps { grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); }
+/* One screen at the ultrawide's shape, with each key where it puts the window */
+.map { position: relative; aspect-ratio: 32 / 9; overflow: hidden; border: 3px solid var(--case); border-radius: 8px; background: var(--case); }
+.map span { position: absolute; display: grid; place-items: center; border: 2px solid var(--case); border-radius: 7px; background: var(--lit); }
+.map kbd { font-size: 15px; }
 figcaption { margin-top: 5px; font-size: 13px; color: var(--soft); }
 
 footer { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; padding: 22px 0 50px; border-top: 1px solid var(--line); }
@@ -204,7 +210,7 @@ dialog > form { display: flex; justify-content: space-between; align-items: cent
   .scroll { overflow: visible; }
   .board { min-width: 0; gap: 4px; padding: 6px; margin-bottom: 4mm; break-inside: avoid; }
   .keyrow { gap: 4px; }
-  #sheet { break-before: page; }
+  #sheet article { break-before: page; }
   #sheet h2 { font-size: 15px; }
   #sheet .board { margin-bottom: 2mm; }
   #sheet .key { height: 52px; }
@@ -212,7 +218,7 @@ dialog > form { display: flex; justify-content: space-between; align-items: cent
   #sheet .key b em { font-size: 7.5px; }
   #sheet .key.wide b { font-size: 9.5px; }
   #sheet section h2 { font-size: 12px; }
-  #sheet .items { columns: 2; }
+  #sheet article:last-child .items { columns: 2; }
   #sheet .item details p { padding: 0 0 4px 25px; font-size: 9px; }
   .key { height: 54px; font-size: 9px; }
   .key .icon { width: 26px; height: 26px; }
@@ -227,6 +233,9 @@ dialog > form { display: flex; justify-content: space-between; align-items: cent
   .item summary { min-height: 0; padding: 1px 0; gap: 5px; }
   .recipes { gap: 12px; margin-bottom: 6px; }
   .recipe { height: 44px; }
+  .maps { grid-template-columns: repeat(5, 1fr); row-gap: 5px; }
+  .map { aspect-ratio: auto; height: 42px; } /* Any taller and the Windows page needs a second sheet */
+  .map kbd { font-size: 10px; }
   .recipe .icon { width: 18px; height: 18px; }
   figcaption { margin-top: 2px; font-size: 9px; }
   .item .icon { width: 18px; height: 18px; }

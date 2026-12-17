@@ -4,9 +4,12 @@ const EVERYWHERE = 'Everywhere';
 
 const CAPTURES = 'Captures';
 
+const WINDOWS = 'Windows'; // Both a page and the group its shortcuts belong to
+
 const CONTEXTS = [
   { id: EVERYWHERE, icon: 'finder' },
   { id: CAPTURES, icon: 'cleanshot' },
+  { id: WINDOWS, icon: '🪟' },
   { id: 'Chrome', icon: 'chrome' },
   { id: 'Vimium', icon: 'vimium' },
   { id: 'Todoist', icon: 'todoist' },
@@ -28,6 +31,31 @@ const CAPTURE_TASKS = [
   ['Copy text', ['Capture & audio.Shift+Cmd+O', 'media.ocr']],
 ];
 
+const SNAP = 'Snap one window';
+const ARRANGE = 'Arrange several windows';
+
+const WINDOW_LAYER = 'Control+Option';
+
+// Shortcuts drawn together on one screen. Their frames must not overlap
+const WINDOW_MAPS = [
+  ['Thirds', ['rect.D', 'rect.F', 'rect.G']],
+  ['Fifths', ['rect.1', 'rect.2', 'rect.3', 'rect.4', 'rect.5']],
+  ['Quarters', ['rect.U', 'rect.I', 'rect.J', 'rect.K']],
+  ['Left two thirds', ['rect.E']],
+  ['Centre two thirds', ['rect.R']],
+  ['Right two thirds', ['rect.T']],
+  ['Left and right halves', ['rect.Left', 'rect.Right']],
+  ['Top and bottom halves', ['rect.Up', 'rect.Down']],
+  ['Maximise', ['rect.Enter']],
+];
+
+// The Windows page. The first two sections are drawn as pictures
+const WINDOW_TASKS = [
+  [SNAP, WINDOW_MAPS.flatMap(([, ids]) => ids)],
+  [ARRANGE, []],
+  ['More keys', ['rect.C', 'rect.Delete', 'rect.Minus', 'rect.Equal', 'rect.8', 'rect.9', 'rect.0']],
+];
+
 const OVERLAY = 'Overlay'; // Layer that shows several modifier sets on one keyboard
 
 // The sets on the overlay. Colours are class names in style.css
@@ -40,9 +68,7 @@ const GESTURES = 'Gestures'; // Layer for shortcuts made of modifier keys alone,
 
 const MODE = { RECALL: 'recall', MATCH: 'match', ALIAS: 'alias' };
 
-const WINDOWS = 'Windows'; // Group that shows the window arrangements
-
-const FRAME_GRID = { COLUMNS: 24, ROWS: 12 }; // Magnet's grid for custom window positions
+const FRAME_GRID = { COLUMNS: 24, ROWS: 12 }; // Window frames in bindings.js use this grid
 
 const MODIFIERS = ['Hyper', 'Control', 'Option', 'Shift', 'Cmd'];
 
@@ -90,6 +116,8 @@ const TIPS = {
   'Week 3': 'Arrange windows, then ask Gemini about them.',
   Gemini: 'Select text, hold fn and say “make this shorter”. Or press both ⌘ keys on a ticket and ask for a reply.',
   [WINDOWS]: 'Focus a window, then hold ⌃⌥. D F G are thirds. One row up, E R T are two thirds.',
+  [SNAP]: 'Focus a window, hold ⌃⌥ and press the key shown.',
+  [ARRANGE]: 'Focus each app in turn and press its key.',
   Chrome: 'Hyper E finds a tab from any app. ⇧⌘A does the same inside Chrome.',
   Vimium: 'Use these outside text fields.',
   Todoist: 'Hyper N adds a task and Hyper S saves the page at once. Add Shift to say the task, or to write a note with the page.',
@@ -98,10 +126,9 @@ const TIPS = {
   Development: 'Vim keys work in Normal mode. Tap Caps Lock to leave Insert mode.',
 };
 
-// Window arrangements for the ultrawide: [icon, key held with Control + Option, width in sixths]
+// Window arrangements for the ultrawide: [icon, key held with Control + Option, relative width]
 const RECIPES = [
   { title: 'Three equal windows', panes: [['chrome', 'D', 2], ['cursor', 'F', 2], ['rex', 'G', 2]] },
   { title: 'Wide editor, left', panes: [['cursor', 'E', 4], ['rex', 'G', 2]] },
   { title: 'Wide editor, right', panes: [['chrome', 'D', 2], ['cursor', 'T', 4]] },
-  { title: 'Centred editor', panes: [['chrome', '1', 1], ['cursor', 'R', 4], ['rex', '6', 1]] },
 ];

@@ -6,8 +6,11 @@ const contextOf = (row) => (row.s === APP_REFERENCE ? row.g : EVERYWHERE);
 
 const captureSections = () => CAPTURE_TASKS.map(([title, ids]) => [title, ids.map(findRow)]);
 
+const windowSections = () => WINDOW_TASKS.map(([title, ids]) => [title, ids.map(findRow)]);
+
 const rowsIn = (context) => {
   if (context === CAPTURES) return captureSections().flatMap(([, rows]) => rows);
+  if (context === WINDOWS) return BINDINGS.filter((row) => row.g === WINDOWS);
   return BINDINGS.filter((row) => contextOf(row) === context);
 };
 

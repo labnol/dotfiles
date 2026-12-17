@@ -46,9 +46,21 @@ const itemHtml = (row) => {
 
 const recipesHtml = () =>
   RECIPES.map(({ title, panes }) => {
-    const strips = panes.map(([icon, key, sixths]) => `<span style="flex:${sixths}">${iconHtml(icon)}${kbdHtml(key)}</span>`);
+    const strips = panes.map(([icon, key, width]) => `<span style="flex:${width}">${iconHtml(icon)}${kbdHtml(key)}</span>`);
     return `<figure><div class="recipe">${strips.join('')}</div><figcaption>${title}</figcaption></figure>`;
-  }).join('');
+  });
+
+const mapsHtml = () =>
+  WINDOW_MAPS.map(([title, ids]) => {
+    const places = ids.map(findRow).map((row) => `<span style="${frameStyle(row.w)}">${kbdHtml(placeOf(row).key)}</span>`);
+    return `<figure><div class="map">${places.join('')}</div><figcaption>${title}</figcaption></figure>`;
+  });
+
+const bodyHtml = (title, rows) => {
+  if (title === SNAP) return `<div class="recipes maps">${mapsHtml().join('')}</div>`;
+  if (title === ARRANGE) return `<div class="recipes">${recipesHtml().join('')}</div>`;
+  return `<div class="items">${rows.map(itemHtml).join('')}</div>`;
+};
 
 const planSections = () => PLAN.map(([title, ids]) => [title, ids.map(findRow)]);
 
@@ -60,14 +72,14 @@ const personalSections = () => [
 const sectionHtml = (title, rows) =>
   [
     `<section><header><h2>${escapeHtml(title)}</h2>${TIPS[title] ? `<p>${TIPS[title]}</p>` : ''}</header><div>`,
-    title === WINDOWS ? `<div class="recipes">${recipesHtml()}</div>` : '',
-    `<div class="items">${rows.map(itemHtml).join('')}</div></div></section>`,
+    `${bodyHtml(title, rows)}</div></section>`,
   ].join('');
 
 const sections = () => {
   const term = normalize($('search').value);
   if (term) return [['Search results', searchRows(term)]];
   if (view.context === CAPTURES) return captureSections();
+  if (view.context === WINDOWS) return windowSections();
   const rows = rowsIn(view.context);
   const groups = [...Map.groupBy(rows, (row) => row.g)];
   if (view.context !== EVERYWHERE) return groups;
@@ -85,13 +97,21 @@ const renderList = (groups = sections()) => {
   showNotes();
 };
 
-// The Captures page on paper, with every note open
-const renderSheet = () => {
-  $('sheet').innerHTML = [
-    `<h2>Screenshots and captures</h2>${legendHtml()}<div class="board">${boardHtml(CAPTURES, OVERLAY)}</div>`,
-    ...captureSections().map(([title, rows]) => sectionHtml(title, rows)),
+const sheetHtml = (title, legend, board, groups) =>
+  [
+    `<article><h2>${title}</h2>${legend}<div class="board">${board}</div>`,
+    ...groups.map(([name, rows]) => sectionHtml(name, rows)),
+    '</article>',
   ].join('');
-  for (const details of $('sheet').querySelectorAll('details')) details.open = true;
+
+// The Windows and Captures pages on paper. Only the Captures notes are worth the space
+const renderSheet = () => {
+  const hold = '<p class="legend">Hold <span class="green">Control</span> and <span class="green">Option</span>, then press a key</p>';
+  $('sheet').innerHTML = [
+    sheetHtml('Window management', hold, boardHtml(WINDOWS, WINDOW_LAYER), windowSections()),
+    sheetHtml('Screenshots and captures', legendHtml(), boardHtml(CAPTURES, OVERLAY), captureSections()),
+  ].join('');
+  for (const details of $('sheet').lastElementChild.querySelectorAll('details')) details.open = true;
 };
 
 const showNotes = () => {
