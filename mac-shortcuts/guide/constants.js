@@ -92,7 +92,7 @@ const TIPS = {
   [WINDOWS]: 'Focus a window, then hold ⌃⌥. D F G are thirds. One row up, E R T are two thirds.',
   Chrome: 'Hyper E finds a tab from any app. ⇧⌘A does the same inside Chrome.',
   Vimium: 'Use these outside text fields.',
-  Todoist: 'Hyper N adds a task and Hyper S saves the page at once. Add Shift to open Todoist, or to write a note with the page.',
+  Todoist: 'Hyper N adds a task and Hyper S saves the page at once. Add Shift to say the task, or to write a note with the page.',
   'Capture & audio': 'Double-tap right ⌘ to dictate word for word. Hold fn to have Gemini tidy what you say.',
   'Web & files': 'Press ⌘ Space, type the alias, then Return.',
   Development: 'Vim keys work in Normal mode. Tap Caps Lock to leave Insert mode.',
