@@ -46,7 +46,7 @@ const itemHtml = (row) => {
 
 const recipesHtml = () =>
   RECIPES.map(({ title, panes }) => {
-    const strips = panes.map(([icon, key, sixths]) => `<span style="flex:${sixths}">${iconHtml(icon)}${kbdHtml(key)}</span>`);
+    const strips = panes.map(([icon, key, width]) => `<span style="flex:${width}">${iconHtml(icon)}${kbdHtml(key)}</span>`);
     return `<figure><div class="recipe">${strips.join('')}</div><figcaption>${title}</figcaption></figure>`;
   }).join('');
 

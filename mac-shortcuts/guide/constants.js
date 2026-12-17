@@ -42,7 +42,7 @@ const MODE = { RECALL: 'recall', MATCH: 'match', ALIAS: 'alias' };
 
 const WINDOWS = 'Windows'; // Group that shows the window arrangements
 
-const FRAME_GRID = { COLUMNS: 24, ROWS: 12 }; // Magnet's grid for custom window positions
+const FRAME_GRID = { COLUMNS: 24, ROWS: 12 }; // Window frames in bindings.js use this grid
 
 const MODIFIERS = ['Hyper', 'Control', 'Option', 'Shift', 'Cmd'];
 
@@ -98,10 +98,9 @@ const TIPS = {
   Development: 'Vim keys work in Normal mode. Tap Caps Lock to leave Insert mode.',
 };
 
-// Window arrangements for the ultrawide: [icon, key held with Control + Option, width in sixths]
+// Window arrangements for the ultrawide: [icon, key held with Control + Option, relative width]
 const RECIPES = [
   { title: 'Three equal windows', panes: [['chrome', 'D', 2], ['cursor', 'F', 2], ['rex', 'G', 2]] },
   { title: 'Wide editor, left', panes: [['cursor', 'E', 4], ['rex', 'G', 2]] },
   { title: 'Wide editor, right', panes: [['chrome', 'D', 2], ['cursor', 'T', 4]] },
-  { title: 'Centred editor', panes: [['chrome', '1', 1], ['cursor', 'R', 4], ['rex', '6', 1]] },
 ];
