@@ -92,7 +92,7 @@ window.addEventListener('blur', () => {
 // Paper has no tabs, so print every app's shortcuts, then the Windows and Captures pages
 window.addEventListener('beforeprint', () => {
   const onSheet = view.context === CAPTURES || view.layer === WINDOW_LAYER;
-  if (onSheet) $('board').innerHTML = boardHtml(EVERYWHERE, 'Hyper'); // Or it prints twice
+  if (onSheet) drawBoard(EVERYWHERE, 'Hyper'); // Or it prints twice
   renderList([...Map.groupBy(BINDINGS, (row) => row.g)]);
   renderSheet();
 });
