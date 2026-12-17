@@ -26,7 +26,7 @@ const PLAN = [
 // The Captures page, grouped by what you want to do
 const CAPTURE_TASKS = [
   ['Save or edit', ['Capture & audio.Shift+Cmd+4', 'Capture & audio.Shift+Cmd+5', 'media.snag', 'media.shot']],
-  ['Record', ['media.rec']],
+  ['Record, time or scroll', ['media.rec', 'media.timer', 'media.scroll']],
   ['Search or ask', ['siri.image', 'media.lens', 'Apps.Shift+Cmd+7', 'gemini.share']],
   ['Copy text', ['Capture & audio.Shift+Cmd+O', 'media.ocr']],
 ];
@@ -53,14 +53,14 @@ const WINDOW_MAPS = [
 const WINDOW_TASKS = [
   [SNAP, WINDOW_MAPS.flatMap(([, ids]) => ids)],
   [ARRANGE, []],
-  ['More keys', ['rect.C', 'rect.Delete', 'rect.Minus', 'rect.Equal', 'rect.8', 'rect.9', 'rect.0']],
+  ['More keys', ['rect.C', 'rect.Delete', 'rect.Minus', 'rect.Equal', 'rect.O', 'rect.L', 'space.previous', 'space.next', 'rect.0']],
 ];
 
 const OVERLAY = 'Overlay'; // Layer that shows several modifier sets on one keyboard
 
 // The sets on the overlay. Colours are class names in style.css
 const OVERLAY_SETS = [
-  { layer: 'Hyper', colour: 'green', name: 'Green keys', hold: 'Hold Caps Lock' },
+  { layer: 'Hyper', colour: 'green', name: 'Green keys', hold: 'Hold Caps Lock', mark: '✦' },
   { layer: 'Shift+Cmd', colour: 'blue', name: 'Blue keys', hold: 'Hold Shift and Command' },
 ];
 
@@ -110,11 +110,12 @@ const KEY_ROWS = [
 
 const TIPS = {
   'Save or edit': 'Copy to paste straight away. Use Snagit for bigger edits.',
+  'Record, time or scroll': '0 counts down, for menus and tooltips. ↓ scrolls down, for long pages.',
   'Search or ask': 'Siri and Lens find similar images. Gemini answers questions.',
   'Week 1': 'Use only these five until you stop thinking about them. If you reach for the Dock or ⌘Tab, go back and use the key.',
   'Week 2': 'Finding, saving and speaking.',
   'Week 3': 'Arrange windows, then ask Gemini about them.',
-  Gemini: 'Select text, hold fn and say “make this shorter”. Or press both ⌘ keys on a ticket and ask for a reply.',
+  Gemini: 'Select text, hold fn and say “make this shorter”. Or press Hyper ⇧ K on a ticket and ask for a reply.',
   [WINDOWS]: 'Focus a window, then hold ⌃⌥. D F G are thirds. One row up, E R T are two thirds.',
   [SNAP]: 'Focus a window, hold ⌃⌥ and press the key shown.',
   [ARRANGE]: 'Focus each app in turn and press its key.',
