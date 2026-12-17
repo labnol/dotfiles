@@ -11,10 +11,13 @@ const normalize = (text) =>
     .replace(/[+\s]+/g, ' ')
     .trim();
 
+// Ignores the order of keys, so ⌘⇧A finds ⇧⌘A
+const sameKeys = (a, b) => a.split(' ').toSorted().join() === b.split(' ').toSorted().join();
+
 const searchRows = (term) => {
   const words = term.split(' ');
   const rank = (row) => {
-    if (row.a === term || normalize(row.k) === term) return 0;
+    if (row.a === term || sameKeys(normalize(row.k), term)) return 0;
     return normalize(row.t).includes(term) ? 1 : 2;
   };
   return BINDINGS.filter((row) => {
@@ -23,13 +26,19 @@ const searchRows = (term) => {
   }).toSorted((a, b) => rank(a) - rank(b));
 };
 
+const noteFor = (row) => {
+  if (row.n) return row.n;
+  if (row.s === APP_REFERENCE) return `Use this in ${row.app}.`;
+  return row.a ? `Or open Raycast, type ${row.a} and press Return.` : 'Works in any app.';
+};
+
 const itemHtml = (row) => {
   const starred = Store.stars.includes(row.i);
   const alias = row.a ? aliasHtml(row.a) : '';
   return [
     '<div class="item">',
     `<details data-id="${escapeHtml(row.i)}"><summary>${pictureHtml(row)}<span>${escapeHtml(row.t)}</span>${alias}${row.k ? keysHtml(row.k) : ''}</summary>`,
-    `<p>${escapeHtml(row.n || `Use this in ${row.app}.`)}</p></details>`,
+    `<p>${escapeHtml(noteFor(row))}</p></details>`,
     `<button class="star" data-star="${escapeHtml(row.i)}" aria-label="Star ${escapeHtml(row.t)}" aria-pressed="${starred}">${starred ? '★' : '☆'}</button>`,
     '</div>',
   ].join('');
@@ -41,12 +50,17 @@ const recipesHtml = () =>
     return `<figure><div class="recipe">${strips.join('')}</div><figcaption>${title}</figcaption></figure>`;
   }).join('');
 
-const planSections = () => PLAN.map(([title, ids]) => [title, ids.map((id) => BINDINGS.find((row) => row.i === id))]);
+const planSections = () => PLAN.map(([title, ids]) => [title, ids.map(findRow)]);
+
+const personalSections = () => [
+  ['Starred', Store.starred()],
+  ['Missed in practice', Store.misses()],
+];
 
 const sectionHtml = (title, rows) =>
   [
     `<section><header><h2>${escapeHtml(title)}</h2>${TIPS[title] ? `<p>${TIPS[title]}</p>` : ''}</header><div>`,
-    title === 'Windows' ? `<div class="recipes">${recipesHtml()}</div>` : '',
+    title === WINDOWS ? `<div class="recipes">${recipesHtml()}</div>` : '',
     `<div class="items">${rows.map(itemHtml).join('')}</div></div></section>`,
   ].join('');
 
@@ -58,8 +72,7 @@ const sections = () => {
   if (view.context !== EVERYWHERE) return groups;
   return [
     ...planSections(),
-    ['Starred', BINDINGS.filter((row) => Store.stars.includes(row.i))],
-    ['Missed in practice', Store.misses()],
+    ...personalSections(),
     ...groups,
   ].filter(([, items]) => items.length);
 };

@@ -30,6 +30,10 @@ const Store = {
     return this.attempts.findLast((attempt) => attempt.id === id);
   },
 
+  starred() {
+    return BINDINGS.filter((row) => this.stars.includes(row.i));
+  },
+
   misses() {
     return BINDINGS.filter((row) => this.lastAttempt(row.i)?.ok === false);
   },

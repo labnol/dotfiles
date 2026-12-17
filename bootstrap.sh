@@ -98,7 +98,7 @@ else
   echo 'Built and checked four native helpers.'
 fi
 echo 'Manual setup checklist'
-for app in Rex 'Grok Build' Snagit; do
+for app in Cursor Gemini Rex 'Grok Build' Snagit; do
   if ! app_exists "$app"; then echo "  Check or install $app separately if needed."; fi
 done
 cat <<CHECK

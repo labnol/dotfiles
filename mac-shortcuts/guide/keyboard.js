@@ -85,7 +85,7 @@ const renderReadout = () => {
   $('readout').innerHTML = `${pictureHtml(row)}<strong>${escapeHtml(row.t)}</strong>${row.k ? keysHtml(row.k) : ''}${alias}<p>${escapeHtml(row.n)}</p>`;
 };
 
-/** Show a row on the keyboard, switching app and layer if it lives elsewhere. */
+// Switches app and layer if the row lives elsewhere
 const selectRow = (row) => {
   view.selected = row;
   view.context = contextOf(row);
@@ -108,7 +108,7 @@ const selectLayer = (layer) => {
   renderReadout();
 };
 
-/** Preview the layer for physically held keys. Global shortcuts apply when the app has no such layer. */
+// Global shortcuts still work inside an app, so use them when the app has no such layer
 const holdLayer = (layer) => {
   const context = [view.context, EVERYWHERE].find((id) => layersIn(id).some(([name]) => name === layer));
   view.held = layer && context ? { context, layer } : null;

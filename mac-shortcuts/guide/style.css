@@ -139,7 +139,6 @@ section > header p { margin-top: 6px; color: var(--soft); font-size: 13px; }
 .recipe { display: flex; gap: 3px; height: 66px; padding: 4px; border-radius: 8px; background: var(--case); }
 .recipe span:not(.icon) { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; min-width: 0; border-radius: 5px; background: var(--cap); }
 .recipe .icon { width: 28px; height: 28px; }
-.recipe .initials { font-size: 11px; }
 figcaption { margin-top: 5px; font-size: 13px; color: var(--soft); }
 
 footer { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; padding: 22px 0 50px; border-top: 1px solid var(--line); }
@@ -191,7 +190,6 @@ dialog > form { display: flex; justify-content: space-between; align-items: cent
   .key { height: 54px; font-size: 9px; }
   .key .icon { width: 26px; height: 26px; }
   .key .glyph { font-size: 19px; }
-  .key .initials { font-size: 10px; }
   .key .screen { width: 36px; height: 14px; }
   .key small, .keys small { font-size: 8.5px; }
   section { grid-template-columns: 1fr; gap: 2px; padding: 5px 0; break-inside: avoid; }
@@ -203,7 +201,6 @@ dialog > form { display: flex; justify-content: space-between; align-items: cent
   .recipes { gap: 12px; margin-bottom: 6px; }
   .recipe { height: 44px; }
   .recipe .icon { width: 18px; height: 18px; }
-  .recipe .initials { border-width: 1px; font-size: 7px; }
   figcaption { margin-top: 2px; font-size: 9px; }
   .item .icon { width: 18px; height: 18px; }
   .item .glyph { font-size: 13px; }

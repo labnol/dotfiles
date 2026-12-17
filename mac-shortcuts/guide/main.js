@@ -1,5 +1,3 @@
-const findRow = (id) => BINDINGS.find((row) => row.i === id);
-
 const heldLayer = ({ ctrlKey, altKey, metaKey, shiftKey }) => {
   const hyper = ctrlKey && altKey && metaKey;
   const held = {
@@ -45,10 +43,10 @@ $('list').onclick = ({ target }) => {
 };
 
 $('search').oninput = () => {
+  if (!$('search').value) selectContext(EVERYWHERE); // Or the last match's app would stay selected
   renderList();
   const [[, [first]]] = sections();
-  if ($('search').value && first) return selectRow(first);
-  selectContext(view.context);
+  if ($('search').value && first) selectRow(first);
 };
 
 $('notes').onclick = () => {
@@ -69,10 +67,12 @@ $('dialog').onclose = () => {
 
 document.addEventListener('keydown', (event) => {
   if ($('dialog').open) {
-    if (round?.mode === 'match' && !round.done && /^[1-4]$/.test(event.key)) gradeAnswer(round.options[event.key - 1]);
+    const modified = event.metaKey || event.ctrlKey || event.altKey || event.repeat;
+    if (round?.mode === MODE.MATCH && !round.done && !modified && /^[1-4]$/.test(event.key)) gradeAnswer(round.options[event.key - 1]);
     return;
   }
   const layer = heldLayer(event);
+  // Shift alone is ordinary typing, so it would make the keyboard flicker
   if (layer && layer !== 'Shift') return holdLayer(layer);
   if (event.key !== '/' || event.target === $('search')) return;
   event.preventDefault();

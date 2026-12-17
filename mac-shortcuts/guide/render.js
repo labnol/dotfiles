@@ -1,5 +1,7 @@
 const $ = (id) => document.getElementById(id);
 
+const findRow = (id) => BINDINGS.find((row) => row.i === id);
+
 const escapeHtml = (text) =>
   String(text).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
 
@@ -9,13 +11,13 @@ const iconHtml = (icon) =>
     ? `<img class="icon" src="guide/icons/${icon}.png" alt="">`
     : `<span class="icon glyph${/^[A-Z]+$/.test(icon) ? ' initials' : ''}" aria-hidden="true">${escapeHtml(icon)}</span>`;
 
-/** Frames are [x, y, width, height] on Magnet's 24 by 12 grid. */
+/** Frames are [x, y, width, height] in FRAME_GRID units. */
 const frameHtml = ([x, y, width, height]) => {
   const style = [
-    `left:${(x / 24) * 100}%`,
-    `top:${(y / 12) * 100}%`,
-    `width:${(width / 24) * 100}%`,
-    `height:${(height / 12) * 100}%`,
+    `left:${(x / FRAME_GRID.COLUMNS) * 100}%`,
+    `top:${(y / FRAME_GRID.ROWS) * 100}%`,
+    `width:${(width / FRAME_GRID.COLUMNS) * 100}%`,
+    `height:${(height / FRAME_GRID.ROWS) * 100}%`,
   ].join(';');
   return `<span class="screen" aria-hidden="true"><i style="${style}"></i></span>`;
 };

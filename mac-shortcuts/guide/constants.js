@@ -20,6 +20,12 @@ const PLAN = [
 
 const GESTURES = 'Gestures'; // Layer for shortcuts made of modifier keys alone, such as "Hold fn"
 
+const MODE = { RECALL: 'recall', MATCH: 'match', ALIAS: 'alias' };
+
+const WINDOWS = 'Windows'; // Group that shows the window arrangements
+
+const FRAME_GRID = { COLUMNS: 24, ROWS: 12 }; // Magnet's grid for custom window positions
+
 const MODIFIERS = ['Hyper', 'Control', 'Option', 'Shift', 'Cmd'];
 
 const SYMBOLS = {
@@ -63,11 +69,11 @@ const TIPS = {
   'Week 2': 'Finding, saving and speaking.',
   'Week 3': 'Arrange windows, then ask Gemini about them.',
   Gemini: 'Select text, hold fn and say “make this shorter”. Or press both ⌘ keys on a ticket and ask for a reply.',
-  Windows: 'Focus a window, then hold ⌃⌥. D F G are thirds. One row up, E R T are two thirds.',
+  [WINDOWS]: 'Focus a window, then hold ⌃⌥. D F G are thirds. One row up, E R T are two thirds.',
   Chrome: 'Hyper E finds a tab from any app. ⇧⌘A does the same inside Chrome.',
   Vimium: 'Use these outside text fields.',
   Gmail: 'Turn on keyboard shortcuts in Gmail settings. Use these outside the composer.',
-  Todoist: 'N adds a task. S saves the page at once. Add Shift to N to open Todoist, or to S to write a note first.',
+  Todoist: 'Hyper N adds a task and Hyper S saves the page at once. Add Shift to open Todoist, or to write a note with the page.',
   'Capture & audio': 'Double-tap right ⌘ to dictate word for word. Hold fn to have Gemini tidy what you say.',
   'Web & files': 'Press ⌘ Space, type the alias, then Return.',
   Development: 'Vim keys work in Normal mode. Tap Caps Lock to leave Insert mode.',
