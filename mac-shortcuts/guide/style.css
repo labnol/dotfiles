@@ -183,7 +183,7 @@ dialog > form { display: flex; justify-content: space-between; align-items: cent
   :root { color-scheme: light; }
   * { print-color-adjust: exact; }
   body { background: none; font-size: 9px; }
-  body > header, #dock, #layers, #readout, footer, .star, .repeat { display: none; }
+  body > header, #dock, #layers, #readout, footer, .star { display: none; }
   main { max-width: none; padding: 0; }
   .scroll { overflow: visible; }
   #board { min-width: 0; gap: 4px; padding: 6px; margin-bottom: 4mm; break-inside: avoid; }
@@ -194,7 +194,7 @@ dialog > form { display: flex; justify-content: space-between; align-items: cent
   .key .initials { font-size: 10px; }
   .key .screen { width: 36px; height: 14px; }
   .key small, .keys small { font-size: 8.5px; }
-  section { grid-template-columns: 1fr; gap: 2px; padding: 5px 0; }
+  section { grid-template-columns: 1fr; gap: 2px; padding: 5px 0; break-inside: avoid; }
   section > header { position: static; break-after: avoid; }
   h2 { font-size: 12px; }
   section > header p { font-size: 9px; margin: 0; }

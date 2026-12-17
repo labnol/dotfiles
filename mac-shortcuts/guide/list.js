@@ -41,14 +41,11 @@ const recipesHtml = () =>
     return `<figure><div class="recipe">${strips.join('')}</div><figcaption>${title}</figcaption></figure>`;
   }).join('');
 
-// Printing skips these because every row in them also appears in its own group
-const REPEATS = [...PLAN.map(([title]) => title), 'Starred', 'Missed in practice'];
-
 const planSections = () => PLAN.map(([title, ids]) => [title, ids.map((id) => BINDINGS.find((row) => row.i === id))]);
 
 const sectionHtml = (title, rows) =>
   [
-    `<section${REPEATS.includes(title) ? ' class="repeat"' : ''}><header><h2>${escapeHtml(title)}</h2>${TIPS[title] ? `<p>${TIPS[title]}</p>` : ''}</header><div>`,
+    `<section><header><h2>${escapeHtml(title)}</h2>${TIPS[title] ? `<p>${TIPS[title]}</p>` : ''}</header><div>`,
     title === 'Windows' ? `<div class="recipes">${recipesHtml()}</div>` : '',
     `<div class="items">${rows.map(itemHtml).join('')}</div></div></section>`,
   ].join('');
@@ -67,8 +64,7 @@ const sections = () => {
   ].filter(([, items]) => items.length);
 };
 
-const renderList = () => {
-  const groups = sections();
+const renderList = (groups = sections()) => {
   $('list').innerHTML = groups[0][1].length
     ? groups.map(([title, rows]) => sectionHtml(title, rows)).join('')
     : '<p class="empty">No shortcut matches. Try an app name, an action such as “tab”, or an alias.</p>';

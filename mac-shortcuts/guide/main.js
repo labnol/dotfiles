@@ -89,6 +89,10 @@ window.addEventListener('blur', () => {
   if (view.held) holdLayer('');
 });
 
+// Paper has no tabs, so print every app's shortcuts whatever is on screen
+window.addEventListener('beforeprint', () => renderList([...Map.groupBy(BINDINGS, (row) => row.g)]));
+window.addEventListener('afterprint', () => renderList());
+
 Store.load();
 selectContext(EVERYWHERE);
 renderList();
