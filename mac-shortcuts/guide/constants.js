@@ -34,12 +34,7 @@ const CAPTURE_TASKS = [
 const SNAP = 'Snap one window';
 const ARRANGE = 'Arrange several windows';
 
-// The Windows page. The first two sections are pictures, drawn from WINDOW_MAPS and RECIPES
-const WINDOW_TASKS = [
-  [SNAP, []],
-  [ARRANGE, []],
-  ['More keys', ['rect.C', 'rect.Delete', 'rect.Minus', 'rect.Equal', 'rect.8', 'rect.9', 'rect.0']],
-];
+const WINDOW_LAYER = 'Control+Option';
 
 // Shortcuts drawn together on one screen. Their frames must not overlap
 const WINDOW_MAPS = [
@@ -52,6 +47,13 @@ const WINDOW_MAPS = [
   ['Left and right halves', ['rect.Left', 'rect.Right']],
   ['Top and bottom halves', ['rect.Up', 'rect.Down']],
   ['Maximise', ['rect.Enter']],
+];
+
+// The Windows page. The first two sections are drawn as pictures
+const WINDOW_TASKS = [
+  [SNAP, WINDOW_MAPS.flatMap(([, ids]) => ids)],
+  [ARRANGE, []],
+  ['More keys', ['rect.C', 'rect.Delete', 'rect.Minus', 'rect.Equal', 'rect.8', 'rect.9', 'rect.0']],
 ];
 
 const OVERLAY = 'Overlay'; // Layer that shows several modifier sets on one keyboard

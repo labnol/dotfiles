@@ -48,15 +48,19 @@ const recipesHtml = () =>
   RECIPES.map(({ title, panes }) => {
     const strips = panes.map(([icon, key, width]) => `<span style="flex:${width}">${iconHtml(icon)}${kbdHtml(key)}</span>`);
     return `<figure><div class="recipe">${strips.join('')}</div><figcaption>${title}</figcaption></figure>`;
-  }).join('');
+  });
 
 const mapsHtml = () =>
   WINDOW_MAPS.map(([title, ids]) => {
     const places = ids.map(findRow).map((row) => `<span style="${frameStyle(row.w)}">${kbdHtml(placeOf(row).key)}</span>`);
     return `<figure><div class="map">${places.join('')}</div><figcaption>${title}</figcaption></figure>`;
-  }).join('');
+  });
 
-const PICTURES = { [SNAP]: mapsHtml, [ARRANGE]: recipesHtml };
+const bodyHtml = (title, rows) => {
+  if (title === SNAP) return `<div class="recipes maps">${mapsHtml().join('')}</div>`;
+  if (title === ARRANGE) return `<div class="recipes">${recipesHtml().join('')}</div>`;
+  return `<div class="items">${rows.map(itemHtml).join('')}</div>`;
+};
 
 const planSections = () => PLAN.map(([title, ids]) => [title, ids.map(findRow)]);
 
@@ -68,8 +72,7 @@ const personalSections = () => [
 const sectionHtml = (title, rows) =>
   [
     `<section><header><h2>${escapeHtml(title)}</h2>${TIPS[title] ? `<p>${TIPS[title]}</p>` : ''}</header><div>`,
-    PICTURES[title] ? `<div class="recipes${title === SNAP ? ' maps' : ''}">${PICTURES[title]()}</div>` : '',
-    `<div class="items">${rows.map(itemHtml).join('')}</div></div></section>`,
+    `${bodyHtml(title, rows)}</div></section>`,
   ].join('');
 
 const sections = () => {
@@ -88,7 +91,7 @@ const sections = () => {
 };
 
 const renderList = (groups = sections()) => {
-  $('list').innerHTML = groups.some(([, rows]) => rows.length)
+  $('list').innerHTML = groups[0][1].length
     ? groups.map(([title, rows]) => sectionHtml(title, rows)).join('')
     : '<p class="empty">No shortcut matches. Try an app name, an action such as “tab”, or an alias.</p>';
   showNotes();
@@ -103,9 +106,9 @@ const sheetHtml = (title, legend, board, groups) =>
 
 // The Windows and Captures pages on paper. Only the Captures notes are worth the space
 const renderSheet = () => {
-  const hold = '<p class="legend"><span class="green">Green keys</span> Hold Control and Option</p>';
+  const hold = '<p class="legend">Hold <span class="green">Control</span> and <span class="green">Option</span>, then press a key</p>';
   $('sheet').innerHTML = [
-    sheetHtml('Window management', hold, boardHtml(WINDOWS, 'Control+Option'), windowSections()),
+    sheetHtml('Window management', hold, boardHtml(WINDOWS, WINDOW_LAYER), windowSections()),
     sheetHtml('Screenshots and captures', legendHtml(), boardHtml(CAPTURES, OVERLAY), captureSections()),
   ].join('');
   for (const details of $('sheet').lastElementChild.querySelectorAll('details')) details.open = true;

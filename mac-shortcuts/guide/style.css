@@ -116,7 +116,7 @@ button.key:active { transform: translateY(2px); box-shadow: none; }
 .key.lit::after { content: ''; position: absolute; top: 8px; right: 8px; width: 7px; height: 7px; border-radius: 50%; background: var(--led); }
 .key.chosen { outline: 3px solid var(--led); outline-offset: 0; }
 
-/* Captures page: both sets of held keys on one keyboard */
+/* Captures page: both sets of held keys on one keyboard. The Windows sheet uses the legend too */
 button.key.green { background: var(--lit); }
 button.key.green em { color: var(--led); }
 .key.blue, button.key.blue { background: var(--blue-lit); }
@@ -157,7 +157,7 @@ section > header p { margin-top: 6px; color: var(--soft); font-size: 13px; }
 .recipe span:not(.icon) { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; min-width: 0; border-radius: 5px; background: var(--cap); }
 .recipe .icon { width: 28px; height: 28px; }
 /* Three across, so left, centre and right two thirds share a row */
-.maps { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+.maps { grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); }
 /* One screen at the ultrawide's shape, with each key where it puts the window */
 .map { position: relative; aspect-ratio: 32 / 9; overflow: hidden; border: 3px solid var(--case); border-radius: 8px; background: var(--case); }
 .map span { position: absolute; display: grid; place-items: center; border: 2px solid var(--case); border-radius: 7px; background: var(--lit); }
