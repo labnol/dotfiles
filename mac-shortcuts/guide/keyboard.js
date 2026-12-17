@@ -72,6 +72,7 @@ const keyHtml = ([key, width, legend = key], rows, layer) => {
     legend !== key && 'wide',
     row && isChosen(row, key, layer) && 'chosen',
     layer === OVERLAY && overlayColour(key, row),
+    layer !== OVERLAY && CATEGORIES[row?.c] && `tone-${row.c}`,
   ];
   const attributes = `class="${classes.filter(Boolean).join(' ')}" style="--u:${width}"`;
   const hint = key === 'Caps' && lit ? '<small>Hold for Hyper, tap for Escape</small>' : '';
@@ -106,9 +107,27 @@ const legendHtml = () => {
   return `<p class="legend">${sets.join(' ')} <span class="green">✦ ⇧</span> Add Shift: K shares the window, X reads a copied image</p>`;
 };
 
+/** The title is for paper, where no tab shows which keyboard this is. */
+const headingHtml = (context, layer) => {
+  if (layer === OVERLAY) return '';
+  const [, shown] = layersIn(context).find(([name]) => name === layer);
+  const badges = Object.entries(CATEGORIES)
+    .filter(([category]) => shown.some((row) => row.c === category))
+    .map(([category, name]) => `<span class="tone-${category}">${name}</span>`);
+  if (!badges.length) return '';
+  const hold = layer === 'Hyper' ? '<b>Hold <span class="green">Caps Lock</span>, then press a key</b>' : '';
+  const others = shown.some((row) => !CATEGORIES[row.c]) ? '<span class="white">Everything else</span>' : '';
+  return `<h2>Apps and tools</h2><p class="legend">${hold}${badges.join('')}${others}</p>`;
+};
+
+const drawBoard = (context, layer) => {
+  $('heading').innerHTML = headingHtml(context, layer);
+  $('board').innerHTML = boardHtml(context, layer);
+};
+
 const renderBoard = () => {
   const { context, layer } = view.held || view;
-  $('board').innerHTML = boardHtml(context, layer);
+  drawBoard(context, layer);
   if (layer === OVERLAY) {
     $('layers').innerHTML = legendHtml();
     return;

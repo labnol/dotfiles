@@ -1,6 +1,7 @@
 /* Aluminium and keycaps stay neutral so the product icons carry the colour.
    The only accent is the green of the Caps Lock light. Window keys are the
-   exception: each group has its own colour, so it is easy to find. */
+   exception: each group has its own colour, so it is easy to find. Keys that
+   open apps and tools get a light tint of theirs. */
 :root {
   color-scheme: light dark;
   --desk: light-dark(#f1f2f4, #17191c);
@@ -17,9 +18,14 @@
   --blue-lit: light-dark(#e3ecff, #15264a);
   --amber: light-dark(#b45309, #fbbf24);
   --pink: light-dark(#be185d, #f9a8d4);
+  --violet: light-dark(#6d28d9, #c4b5fd);
+  --tint: 14%;
   --warn: light-dark(#a33d12, #ff9d70);
   --key-edge: light-dark(#9ea5ae, #000);
 }
+
+/* Faint tints look alike on dark keys */
+@media (prefers-color-scheme: dark) { :root { --tint: 24%; } }
 
 * { box-sizing: border-box; }
 
@@ -74,6 +80,10 @@ code { padding: 2px 7px; background: var(--cap-empty); font-family: ui-monospace
 .tone-thirds { --tone: var(--led); }
 .tone-corners { --tone: var(--amber); }
 .tone-halves { --tone: var(--pink); }
+.tone-ai { --tone: var(--violet); }
+.tone-search { --tone: var(--blue); }
+.tone-chat { --tone: var(--pink); }
+.tone-code { --tone: var(--amber); }
 
 /* A 24 by 12 grid drawn at the ultrawide's shape. Inner widths divide by six, or centred windows land off centre */
 .screen { position: relative; flex: none; box-sizing: content-box; width: 48px; height: 16px; overflow: hidden; border: 1.5px solid var(--soft); border-radius: 4px; }
@@ -128,6 +138,7 @@ code { padding: 2px 7px; background: var(--cap-empty); font-family: ui-monospace
 /* Keys with no shortcut here step back */
 div.key:not(.lit) b { opacity: .5; }
 button.key { background: var(--cap); color: var(--ink); box-shadow: 0 2px 0 var(--key-edge); }
+button.key[class*=tone-] { background: color-mix(in srgb, var(--tone) var(--tint), var(--cap)); }
 button.key:hover { background: var(--lit); }
 button.key:active { transform: translateY(2px); box-shadow: none; }
 .key .icon { position: absolute; top: 4px; right: 4px; width: 38px; height: 38px; }
@@ -150,9 +161,16 @@ div.key.blue, button.key.blue em { color: var(--blue); }
 .key.green .icon, .key.blue .icon { width: 32px; height: 32px; }
 button.key.green:hover, button.key.blue:hover { background: var(--cap); }
 div.key.blue::after { background: var(--blue); }
+#heading { min-height: 36px; margin-bottom: 10px; } /* Keeps the board still when a layer has no legend */
+#heading h2 { display: none; }
+#heading .legend { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+#heading .legend b { margin-right: 10px; font-weight: 400; }
 .legend { padding: 4px 0; }
 .legend span { padding: 2px 8px; border-radius: 5px; font-weight: 600; }
 .legend .blue, .legend .blue ~ .green { margin-left: 14px; }
+.legend [class*=tone-] { background: color-mix(in srgb, var(--tone) var(--tint), var(--cap)); color: var(--tone); }
+.legend .tone-code { color: light-dark(#92400e, var(--amber)); } /* Amber text fails AA contrast on its light tint */
+.legend .white { border: 1px solid var(--line); background: var(--cap); }
 .legend .green { background: var(--lit); color: var(--led); }
 .legend .blue { background: var(--blue-lit); color: var(--blue); }
 
@@ -227,12 +245,14 @@ dialog > form { display: flex; justify-content: space-between; align-items: cent
 
 @media print {
   @page { size: A4 landscape; margin: 9mm; }
-  :root { color-scheme: light; }
+  :root { color-scheme: light; --tint: 14%; }
   * { print-color-adjust: exact; }
   body { background: none; font-size: 9px; }
   body > header, #dock, #layers, #readout, footer, .star { display: none; }
   main { max-width: none; padding: 0; }
   .scroll { overflow: visible; }
+  #heading { min-height: 0; margin-bottom: 1mm; }
+  #heading h2 { display: block; font-size: 15px; }
   .board { min-width: 0; gap: 4px; padding: 6px; margin-bottom: 4mm; break-inside: avoid; }
   .keyrow { gap: 4px; }
   #sheet article { break-before: page; }

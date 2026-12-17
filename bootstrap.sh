@@ -108,6 +108,7 @@ cat <<CHECK
   Set Raycast dictation to a double-tap of right Command.
   Set Gemini's own shortcuts in Gemini Settings.
   Set Quick Add to Hyper N and Quick Ramble to Hyper Shift N in Todoist.
+  Set Quick Chat to Hyper Shift J in Claude and Show Quick Access to Hyper 1 in 1Password.
   Set up window layouts in Raycast (see mac-shortcuts/README.md). Configure Vimium.
   Grant Accessibility, screen recording and microphone access only as needed.
   Test the note preview on a public page and cancel before saving.

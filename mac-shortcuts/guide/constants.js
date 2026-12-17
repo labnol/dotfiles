@@ -56,6 +56,9 @@ const WINDOW_TASKS = [
   ['More keys', ['rect.C', 'rect.Delete', 'rect.Minus', 'rect.Equal', 'rect.O', 'rect.L', 'space.previous', 'space.next', 'rect.0']],
 ];
 
+// Colours for the keys that open apps and tools. The names are tone classes in style.css
+const CATEGORIES = { ai: 'AI', search: 'Search and utilities', chat: 'Messages', code: 'Code and capture' };
+
 const OVERLAY = 'Overlay'; // Layer that shows several modifier sets on one keyboard
 
 // The sets on the overlay. Colours are class names in style.css
