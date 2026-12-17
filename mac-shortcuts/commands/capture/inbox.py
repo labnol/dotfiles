@@ -44,7 +44,6 @@ def deliver(data,cache,send):
 
 def send(title,body,dry=False):
     args=[TD,'task','add','--content',title,'--stdin','--json']
-    if not body:args.remove('--stdin')
     if dry:args.append('--dry-run')
     r=subprocess.run(args,input=body,text=True,capture_output=True,timeout=40)
     if r.returncode:
