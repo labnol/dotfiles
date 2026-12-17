@@ -85,6 +85,15 @@ const renderList = (groups = sections()) => {
   showNotes();
 };
 
+// The Captures page on paper, with every note open
+const renderSheet = () => {
+  $('sheet').innerHTML = [
+    `<h2>Screenshots and captures</h2>${legendHtml()}<div class="board">${boardHtml(CAPTURES, OVERLAY)}</div>`,
+    ...captureSections().map(([title, rows]) => sectionHtml(title, rows)),
+  ].join('');
+  for (const details of $('sheet').querySelectorAll('details')) details.open = true;
+};
+
 const showNotes = () => {
   const open = $('notes').getAttribute('aria-pressed') === 'true';
   for (const details of $('list').querySelectorAll('details')) details.open = open;

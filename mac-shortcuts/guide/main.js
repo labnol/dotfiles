@@ -91,17 +91,15 @@ window.addEventListener('blur', () => {
 
 // Paper has no tabs, so print every app's shortcuts, then the Captures page
 window.addEventListener('beforeprint', () => {
+  if (view.context === CAPTURES) $('board').innerHTML = boardHtml(EVERYWHERE, 'Hyper'); // Or it prints twice
   renderList([...Map.groupBy(BINDINGS, (row) => row.g)]);
-  $('sheet').innerHTML = [
-    `<h2>Screenshots and captures</h2>${OVERLAY_LEGEND}<div class="board">${boardHtml(CAPTURES, OVERLAY)}</div>`,
-    ...captureSections().map(([title, rows]) => sectionHtml(title, rows)),
-  ].join('');
-  for (const details of $('sheet').querySelectorAll('details')) details.open = true;
+  renderSheet();
 });
 
 window.addEventListener('afterprint', () => {
-  renderList();
   $('sheet').innerHTML = '';
+  renderBoard();
+  renderList();
 });
 
 Store.load();

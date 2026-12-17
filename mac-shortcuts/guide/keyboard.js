@@ -36,28 +36,26 @@ const layerName = (layer) => {
 };
 
 const litKeys = (layer) => {
-  if (layer === OVERLAY) return ['Caps', 'Shift', 'Cmd', 'Right Cmd'];
+  if (layer === OVERLAY) return OVERLAY_SETS.flatMap((set) => litKeys(set.layer));
   if (layer.endsWith(' >')) return [layer.slice(0, -2)];
   return layer.split('+').flatMap((key) => ({ Hyper: 'Caps', Cmd: ['Cmd', 'Right Cmd'] })[key] || key);
 };
 
-// On the overlay, green keys go with Caps Lock and blue keys with Shift and Command
-const overlayColour = (key, row) => {
-  if (row) return row.k.startsWith('Hyper') ? 'green' : 'blue';
-  return key === 'Caps' ? 'green' : 'blue';
-};
+// Gestures such as both Command keys belong to no set, so they stay white
+const overlayColour = (key, row) =>
+  OVERLAY_SETS.find(({ layer }) => (row ? placeOf(row).layer === layer : litKeys(layer).includes(key)))?.colour;
 
 const holdHtml = (row) => `<em>${gestureOf(row.k)?.[0] || layerName(placeOf(row).layer)}</em>`;
 
 const keyHtml = ([key, width, legend = key], rows, layer) => {
   const row = rows.get(key);
-  const lit = litKeys(layer).includes(key);
+  const lit = litKeys(layer).includes(key) && !(row && layer === OVERLAY);
   const classes = [
     'key',
     lit && 'lit',
     legend !== key && 'wide',
     row && row === view.selected && 'chosen',
-    layer === OVERLAY && (row || lit) && overlayColour(key, row),
+    layer === OVERLAY && overlayColour(key, row),
   ];
   const attributes = `class="${classes.filter(Boolean).join(' ')}" style="--u:${width}"`;
   const hint = key === 'Caps' && !row ? '<small>Hold for Hyper, tap for Escape</small>' : '';
@@ -65,7 +63,7 @@ const keyHtml = ([key, width, legend = key], rows, layer) => {
   const label = `<b>${escapeHtml(SYMBOLS[key] || legend)}${layer === OVERLAY ? holdHtml(row) : ''}</b>`;
   const name = row.l || row.t.replace(/^(Switch to|Open|Go to) /, '');
   return [
-    `<button ${attributes} data-id="${escapeHtml(row.i)}" aria-label="${escapeHtml(`${legend}: ${row.t}`)}">`,
+    `<button ${attributes} data-id="${escapeHtml(row.i)}" aria-label="${escapeHtml(`${row.k}: ${row.t}`)}">`,
     `${label}${pictureHtml(row)}<span>${layer === GESTURES ? holdHtml(row) : ''}${escapeHtml(name)}</span></button>`,
   ].join('');
 };
@@ -85,16 +83,16 @@ const boardHtml = (context, layer) => {
   ).join('');
 };
 
-const OVERLAY_LEGEND = [
-  '<p class="legend"><span class="green">Green keys</span> Hold Caps Lock',
-  '<span class="blue">Blue keys</span> Hold Shift and Command</p>',
-].join(' ');
+const legendHtml = () => {
+  const sets = OVERLAY_SETS.map(({ colour, name, hold }) => `<span class="${colour}">${name}</span> ${hold}`);
+  return `<p class="legend">${sets.join(' ')}</p>`;
+};
 
 const renderBoard = () => {
   const { context, layer } = view.held || view;
   $('board').innerHTML = boardHtml(context, layer);
   if (layer === OVERLAY) {
-    $('layers').innerHTML = OVERLAY_LEGEND;
+    $('layers').innerHTML = legendHtml();
     return;
   }
   $('layers').innerHTML = layersIn(context)

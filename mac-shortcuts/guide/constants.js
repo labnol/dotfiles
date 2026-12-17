@@ -30,6 +30,12 @@ const CAPTURE_TASKS = [
 
 const OVERLAY = 'Overlay'; // Layer that shows several modifier sets on one keyboard
 
+// The sets on the overlay. Colours are class names in style.css
+const OVERLAY_SETS = [
+  { layer: 'Hyper', colour: 'green', name: 'Green keys', hold: 'Hold Caps Lock' },
+  { layer: 'Shift+Cmd', colour: 'blue', name: 'Blue keys', hold: 'Hold Shift and Command' },
+];
+
 const GESTURES = 'Gestures'; // Layer for shortcuts made of modifier keys alone, such as "Hold fn"
 
 const MODE = { RECALL: 'recall', MATCH: 'match', ALIAS: 'alias' };
