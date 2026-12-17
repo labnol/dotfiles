@@ -2,6 +2,8 @@
 
 My shell, git, vim, tmux, [Zed](https://zed.dev), VS Code, [Cursor](https://cursor.com) and [Herdr](https://herdr.dev) settings for macOS (Apple Silicon). Copy whichever files or sections you like into your own config.
 
+My keyboard shortcuts, Raycast commands and printable cheatsheet are in [macos-shortcuts](https://github.com/labnol/macos-shortcuts).
+
 ## What's inside
 
 | Path                    | Goes to                                                   | What it does                                                                                                                                                                                                             |
