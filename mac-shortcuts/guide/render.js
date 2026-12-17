@@ -12,15 +12,15 @@ const iconHtml = (icon) =>
     : `<span class="icon glyph${/^[A-Z]+$/.test(icon) ? ' initials' : ''}" aria-hidden="true">${escapeHtml(icon)}</span>`;
 
 /** Frames are [x, y, width, height] in FRAME_GRID units. */
-const frameHtml = ([x, y, width, height]) => {
-  const style = [
+const frameStyle = ([x, y, width, height]) =>
+  [
     `left:${(x / FRAME_GRID.COLUMNS) * 100}%`,
     `top:${(y / FRAME_GRID.ROWS) * 100}%`,
     `width:${(width / FRAME_GRID.COLUMNS) * 100}%`,
     `height:${(height / FRAME_GRID.ROWS) * 100}%`,
   ].join(';');
-  return `<span class="screen" aria-hidden="true"><i style="${style}"></i></span>`;
-};
+
+const frameHtml = (frame) => `<span class="screen" aria-hidden="true"><i style="${frameStyle(frame)}"></i></span>`;
 
 const pictureHtml = (row) => (row.w ? frameHtml(row.w) : iconHtml(row.icon));
 
