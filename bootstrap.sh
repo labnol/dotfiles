@@ -98,7 +98,7 @@ else
   echo 'Built and checked four native helpers.'
 fi
 echo 'Manual setup checklist'
-for app in Cursor Gemini Rex 'Grok Build' Snagit; do
+for app in Cursor Gemini Rex Snagit; do
   if ! app_exists "$app"; then echo "  Check or install $app separately if needed."; fi
 done
 cat <<CHECK
@@ -109,6 +109,7 @@ cat <<CHECK
   $root/mac-shortcuts/commands
   Set Caps Lock to Hyper (Ctrl+Option+Command), tap for Escape.
   Use mac-shortcuts/Shortcut-Studio.html to restore aliases and hotkeys.
+  Install Gmail, Helpdesk, X and YouTube as Chrome apps.
   Set Raycast dictation to a double-tap of right Command.
   Set Gemini's own shortcuts in Gemini Settings.
   Restore window layouts in one window manager. Configure Vimium.
