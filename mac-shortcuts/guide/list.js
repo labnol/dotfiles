@@ -52,7 +52,7 @@ const recipesHtml = () =>
 
 const mapsHtml = () =>
   WINDOW_MAPS.map(([title, ids]) => {
-    const places = ids.map(findRow).map((row) => `<span style="${frameStyle(row.w)}">${kbdHtml(placeOf(row).key)}</span>`);
+    const places = ids.map(findRow).map((row) => `<span class="place${toneClass(row)}" style="${frameStyle(row.w)}">${kbdHtml(placeOf(row).key)}</span>`);
     return `<figure><div class="map">${places.join('')}</div><figcaption>${title}</figcaption></figure>`;
   });
 

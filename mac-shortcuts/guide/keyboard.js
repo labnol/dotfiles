@@ -28,7 +28,11 @@ const placeOf = (row) => {
 
 const layersIn = (context) => {
   const rows = rowsIn(context).filter(placeOf);
-  if (context === CAPTURES) return [[OVERLAY, rows]];
+  if (context === CAPTURES) {
+    // Other sets, such as Hyper with Shift, would replace a key already on the overlay
+    const shown = OVERLAY_SETS.map(({ layer }) => layer);
+    return [[OVERLAY, rows.filter((row) => shown.includes(placeOf(row).layer))]];
+  }
   return [...Map.groupBy(rows, (row) => placeOf(row).layer)];
 };
 
@@ -44,26 +48,35 @@ const litKeys = (layer) => {
   return layer.split('+').flatMap((key) => ({ Hyper: 'Caps', Cmd: ['Cmd', 'Right Cmd'] })[key] || key);
 };
 
-// Gestures such as both Command keys belong to no set, so they stay white
 const overlayColour = (key, row) =>
   OVERLAY_SETS.find(({ layer }) => (row ? placeOf(row).layer === layer : litKeys(layer).includes(key)))?.colour;
 
 const holdHtml = (row) => `<em>${gestureOf(row.k)?.[0] || layerName(placeOf(row).layer)}</em>`;
 
+// A short mark leaves room for the label. Sets without one show their modifiers
+const overlayHoldHtml = (row) => {
+  const mark = OVERLAY_SETS.find(({ layer }) => layer === placeOf(row).layer)?.mark;
+  return mark ? `<em class="mark">${mark}</em>` : holdHtml(row);
+};
+
+// The overlay shows one shortcut per key, so light K for both Hyper K and Hyper Shift K
+const isChosen = (row, key, layer) =>
+  row === view.selected || (layer === OVERLAY && view.selected && placeOf(view.selected)?.key === key);
+
 const keyHtml = ([key, width, legend = key], rows, layer) => {
   const row = rows.get(key);
-  const lit = litKeys(layer).includes(key) && !(row && layer === OVERLAY);
+  const lit = litKeys(layer).includes(key);
   const classes = [
     'key',
     lit && 'lit',
     legend !== key && 'wide',
-    row && row === view.selected && 'chosen',
+    row && isChosen(row, key, layer) && 'chosen',
     layer === OVERLAY && overlayColour(key, row),
   ];
   const attributes = `class="${classes.filter(Boolean).join(' ')}" style="--u:${width}"`;
-  const hint = key === 'Caps' && !row ? '<small>Hold for Hyper, tap for Escape</small>' : '';
+  const hint = key === 'Caps' && lit ? '<small>Hold for Hyper, tap for Escape</small>' : '';
   if (!row) return `<div ${attributes}><b>${escapeHtml(legend)}</b>${hint}</div>`;
-  const label = `<b>${escapeHtml(SYMBOLS[key] || legend)}${layer === OVERLAY ? holdHtml(row) : ''}</b>`;
+  const label = `<b>${escapeHtml(SYMBOLS[key] || legend)}${layer === OVERLAY ? overlayHoldHtml(row) : ''}</b>`;
   const name = row.l || row.t.replace(/^(Switch to|Open|Go to) /, '');
   return [
     `<button ${attributes} data-id="${escapeHtml(row.i)}" aria-label="${escapeHtml(`${row.k}: ${row.t}`)}">`,
@@ -87,8 +100,10 @@ const boardHtml = (context, layer) => {
 };
 
 const legendHtml = () => {
-  const sets = OVERLAY_SETS.map(({ colour, name, hold }) => `<span class="${colour}">${name}</span> ${hold}`);
-  return `<p class="legend">${sets.join(' ')}</p>`;
+  const sets = OVERLAY_SETS.map(
+    ({ colour, name, hold, mark = '' }) => `<span class="${colour}">${mark} ${name}</span> ${hold}`
+  );
+  return `<p class="legend">${sets.join(' ')} <span class="green">✦ ⇧</span> Add Shift: K shares the window, X reads a copied image</p>`;
 };
 
 const renderBoard = () => {
