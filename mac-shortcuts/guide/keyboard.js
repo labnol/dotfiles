@@ -59,6 +59,10 @@ const overlayHoldHtml = (row) => {
   return mark ? `<em class="mark">${mark}</em>` : holdHtml(row);
 };
 
+// The overlay shows one shortcut per key, so light K for both Hyper K and Hyper Shift K
+const isChosen = (row, key, layer) =>
+  row === view.selected || (layer === OVERLAY && view.selected && placeOf(view.selected)?.key === key);
+
 const keyHtml = ([key, width, legend = key], rows, layer) => {
   const row = rows.get(key);
   const lit = litKeys(layer).includes(key);
@@ -66,7 +70,7 @@ const keyHtml = ([key, width, legend = key], rows, layer) => {
     'key',
     lit && 'lit',
     legend !== key && 'wide',
-    row && row === view.selected && 'chosen',
+    row && isChosen(row, key, layer) && 'chosen',
     layer === OVERLAY && overlayColour(key, row),
   ];
   const attributes = `class="${classes.filter(Boolean).join(' ')}" style="--u:${width}"`;

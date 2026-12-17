@@ -40,7 +40,7 @@ const frameHtml = (row) => {
   ].join('');
 };
 
-const sketchHtml = (name) => `<span class="screen" aria-hidden="true"><svg viewBox="0 0 48 18">${SKETCHES[name]}</svg></span>`;
+const sketchHtml = (name) => `<span class="screen" aria-hidden="true"><svg viewBox="0 0 48 16">${SKETCHES[name]}</svg></span>`;
 
 const pictureHtml = (row) => {
   if (row.w) return frameHtml(row);
@@ -51,7 +51,7 @@ const kbdHtml = (key) =>
   `<kbd${key === 'Hyper' ? ' class="hyper"' : ''} title="${escapeHtml(key)}">${escapeHtml(SYMBOLS[key] || key)}</kbd>`;
 
 /** Splits "Double-tap Option" into [gesture, key]. Returns null for ordinary shortcuts. */
-const gestureOf = (shortcut) => shortcut.match(/^(Hold|Tap|Double-tap|Both) (.+)$/)?.slice(1) ?? null;
+const gestureOf = (shortcut) => shortcut.match(/^(Hold|Tap|Double-tap) (.+)$/)?.slice(1) ?? null;
 
 const keysHtml = (shortcut) => {
   const gesture = gestureOf(shortcut);

@@ -174,7 +174,7 @@ section > header p { margin-top: 6px; color: var(--soft); font-size: 13px; }
 .item .icon, .item .screen { margin-right: 2px; }
 .item details p { padding: 0 8px 12px 54px; color: var(--soft); font-size: 14px; }
 .star { padding: 4px 6px; margin-top: 6px; border: 0; background: none; color: var(--soft); font-size: 18px; line-height: 1.4; }
-.star[aria-pressed=true] { color: light-dark(#b45309, #fbbf24); }
+.star[aria-pressed=true] { color: var(--amber); }
 .empty { padding: 30px 0; }
 
 .recipes { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 18px; margin-bottom: 16px; }
@@ -205,7 +205,7 @@ dialog > form { display: flex; justify-content: space-between; align-items: cent
 .quiz > .icon { width: 84px; height: 84px; }
 .quiz > .glyph { font-size: 56px; }
 .quiz > .initials { font-size: 32px; }
-.quiz > .screen { width: 156px; height: 54px; margin: 14px; }
+.quiz > .screen { width: 156px; height: 52px; margin: 14px; }
 .quiz h3 { font-size: 21px; }
 #question { display: grid; justify-items: center; gap: 12px; width: 100%; margin: 8px 0; }
 #answer { display: flex; gap: 8px; }
