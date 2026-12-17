@@ -12,7 +12,7 @@ const CONTEXTS = [
 
 // Fifteen shortcuts to learn first, five a week
 const PLAN = [
-  ['Week 1', ['app.chrome', 'app.cursor', 'app.rex', 'app.term', 'application.claude']],
+  ['Week 1', ['app.chrome', 'app.build', 'app.rex', 'app.term', 'application.claude']],
   ['Week 2', ['chrome.search-tabs', 'clipboard.history', 'todoist.quick-add', 'capture.save', 'gemini.speak']],
   ['Week 3', ['rect.D', 'rect.F', 'rect.G', 'gemini.share', 'gemini.mini']],
 ];
