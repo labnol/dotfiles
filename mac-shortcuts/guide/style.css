@@ -161,8 +161,7 @@ div.key.blue, button.key.blue em { color: var(--blue); }
 .key.green .icon, .key.blue .icon { width: 32px; height: 32px; }
 button.key.green:hover, button.key.blue:hover { background: var(--cap); }
 div.key.blue::after { background: var(--blue); }
-#heading { margin-bottom: 10px; }
-#heading:empty { display: none; }
+#heading { min-height: 36px; margin-bottom: 10px; } /* Keeps the board still when a layer has no legend */
 #heading h2 { display: none; }
 #heading .legend { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
 #heading .legend b { margin-right: 10px; font-weight: 400; }
@@ -170,6 +169,7 @@ div.key.blue::after { background: var(--blue); }
 .legend span { padding: 2px 8px; border-radius: 5px; font-weight: 600; }
 .legend .blue, .legend .blue ~ .green { margin-left: 14px; }
 .legend [class*=tone-] { background: color-mix(in srgb, var(--tone) var(--tint), var(--cap)); color: var(--tone); }
+.legend .tone-code { color: light-dark(#92400e, var(--amber)); } /* Amber text fails AA contrast on its light tint */
 .legend .white { border: 1px solid var(--line); background: var(--cap); }
 .legend .green { background: var(--lit); color: var(--led); }
 .legend .blue { background: var(--blue-lit); color: var(--blue); }
@@ -251,7 +251,7 @@ dialog > form { display: flex; justify-content: space-between; align-items: cent
   body > header, #dock, #layers, #readout, footer, .star { display: none; }
   main { max-width: none; padding: 0; }
   .scroll { overflow: visible; }
-  #heading { margin-bottom: 1mm; }
+  #heading { min-height: 0; margin-bottom: 1mm; }
   #heading h2 { display: block; font-size: 15px; }
   .board { min-width: 0; gap: 4px; padding: 6px; margin-bottom: 4mm; break-inside: avoid; }
   .keyrow { gap: 4px; }

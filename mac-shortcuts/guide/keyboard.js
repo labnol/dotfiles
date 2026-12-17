@@ -109,11 +109,12 @@ const legendHtml = () => {
 
 /** The title is for paper, where no tab shows which keyboard this is. */
 const headingHtml = (context, layer) => {
+  if (layer === OVERLAY) return '';
   const [, shown] = layersIn(context).find(([name]) => name === layer);
   const badges = Object.entries(CATEGORIES)
     .filter(([category]) => shown.some((row) => row.c === category))
     .map(([category, name]) => `<span class="tone-${category}">${name}</span>`);
-  if (!badges.length || layer === OVERLAY) return '';
+  if (!badges.length) return '';
   const hold = layer === 'Hyper' ? '<b>Hold <span class="green">Caps Lock</span>, then press a key</b>' : '';
   const others = shown.some((row) => !CATEGORIES[row.c]) ? '<span class="white">Everything else</span>' : '';
   return `<h2>Apps and tools</h2><p class="legend">${hold}${badges.join('')}${others}</p>`;
