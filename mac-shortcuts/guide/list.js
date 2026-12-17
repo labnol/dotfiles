@@ -67,6 +67,7 @@ const sectionHtml = (title, rows) =>
 const sections = () => {
   const term = normalize($('search').value);
   if (term) return [['Search results', searchRows(term)]];
+  if (view.context === CAPTURES) return captureSections();
   const rows = rowsIn(view.context);
   const groups = [...Map.groupBy(rows, (row) => row.g)];
   if (view.context !== EVERYWHERE) return groups;

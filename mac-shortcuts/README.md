@@ -2,7 +2,7 @@
 
 Run ./build.sh in this folder after installing Apple Command Line Tools. It compiles four local helpers and runs mocked capture tests. Repeat after changing the Objective-C sources.
 
-Open Shortcut-Studio.html locally in Chrome. It shows each shortcut on a keyboard with the icon of the app it opens. Pick an app or a set of modifiers, hold the real modifier keys to preview them, or press / to search. Mac-Keyboard-Guide.pdf is the same reference for printing, with every app's shortcuts. Run ./pdf.sh to rebuild it after changing bindings.js. Stars and practice progress stay in the browser.
+Open Shortcut-Studio.html locally in Chrome. It shows each shortcut on a keyboard with the icon of the app it opens. The Captures tab puts every screenshot and recording key on one keyboard. Pick an app or a set of modifiers, hold the real modifier keys to preview them, or press / to search. Mac-Keyboard-Guide.pdf is the same reference for printing, with every app's shortcuts. Run ./pdf.sh to rebuild it after changing bindings.js. Stars and practice progress stay in the browser.
 
 bindings.js holds every shortcut. Use it as a reference for recreating settings manually, not as a Raycast import. Each row records id (i), group (g), title (t), short keycap label (l, optional), shortcut (k), alias (a), note (n), source (s), app and icon. Window rows also have a frame (w) as x, y, width and height on Magnet's 24 by 12 grid.
 

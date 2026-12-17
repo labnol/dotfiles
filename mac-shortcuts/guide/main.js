@@ -89,9 +89,20 @@ window.addEventListener('blur', () => {
   if (view.held) holdLayer('');
 });
 
-// Paper has no tabs, so print every app's shortcuts whatever is on screen
-window.addEventListener('beforeprint', () => renderList([...Map.groupBy(BINDINGS, (row) => row.g)]));
-window.addEventListener('afterprint', () => renderList());
+// Paper has no tabs, so print every app's shortcuts, then the Captures page
+window.addEventListener('beforeprint', () => {
+  renderList([...Map.groupBy(BINDINGS, (row) => row.g)]);
+  $('sheet').innerHTML = [
+    `<h2>Screenshots and captures</h2>${OVERLAY_LEGEND}<div class="board">${boardHtml(CAPTURES, OVERLAY)}</div>`,
+    ...captureSections().map(([title, rows]) => sectionHtml(title, rows)),
+  ].join('');
+  for (const details of $('sheet').querySelectorAll('details')) details.open = true;
+});
+
+window.addEventListener('afterprint', () => {
+  renderList();
+  $('sheet').innerHTML = '';
+});
 
 Store.load();
 selectContext(EVERYWHERE);
