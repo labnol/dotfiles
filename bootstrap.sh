@@ -23,7 +23,7 @@ fail() { printf '%s\n' "$*" >&2; exit 1; }
 [ "$(uname -s)" = Darwin ] || fail 'This setup requires macOS.'
 root=$(cd "$(dirname "$0")" && pwd -P)
 cd "$root"
-[ -f mac-shortcuts/build.sh ] && [ -f mac-shortcuts/bindings.json ] || fail 'Place bootstrap.sh beside the mac-shortcuts folder in your dotfiles checkout.'
+[ -f mac-shortcuts/build.sh ] && [ -f mac-shortcuts/bindings.js ] || fail 'Place bootstrap.sh beside the mac-shortcuts folder in your dotfiles checkout.'
 echo "Mac setup ($mode) in $root"
 if ! xcode-select -p >/dev/null 2>&1 || ! xcrun --find clang >/dev/null 2>&1; then
   echo 'Install Apple Command Line Tools with xcode-select --install and run again.'
@@ -109,7 +109,8 @@ cat <<CHECK
   $root/mac-shortcuts/commands
   Set Caps Lock to Hyper (Ctrl+Option+Command), tap for Escape.
   Use mac-shortcuts/Shortcut-Studio.html to restore aliases and hotkeys.
-  Command D for dictation may override bookmarks and editor selection.
+  Set Raycast dictation to a double-tap of right Command.
+  Set Gemini's own shortcuts in Gemini Settings.
   Restore window layouts in one window manager. Configure Vimium and Gmail.
   Grant Accessibility, screen recording and microphone access only as needed.
   Test the note preview on a public page and cancel before saving.
