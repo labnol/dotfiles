@@ -3,7 +3,7 @@ int main(){@autoreleasepool{
  [NSApplication sharedApplication];[NSApp setActivationPolicy:NSApplicationActivationPolicyAccessory];
  NSAlert *alert=[NSAlert new];
  alert.messageText=@"Dictate a Todoist task";
- alert.informativeText=@"Stop dictation with Command D, then review your text. Click Save to add it to your Inbox. If dictation doesn’t start, press Command D.";
+ alert.informativeText=@"Double-tap right Command to stop dictation, then review your text. Click Save to add it to your Inbox. If dictation doesn’t start, double-tap right Command.";
  NSTextField *field=[[NSTextField alloc] initWithFrame:NSMakeRect(0,0,460,32)];
  field.placeholderString=@"Speak or type a task";
  alert.accessoryView=field;

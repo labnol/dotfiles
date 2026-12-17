@@ -1,0 +1,86 @@
+const APP_REFERENCE = 'App reference'; // Rows with this source only work inside their own app
+
+const EVERYWHERE = 'Everywhere';
+
+const CONTEXTS = [
+  { id: EVERYWHERE, icon: 'finder' },
+  { id: 'Chrome', icon: 'chrome' },
+  { id: 'Vimium', icon: 'vimium' },
+  { id: 'Todoist', icon: 'todoist' },
+  { id: 'Development', icon: 'vscode' },
+];
+
+// Fifteen shortcuts to learn first, five a week
+const PLAN = [
+  ['Week 1', ['app.chrome', 'app.cursor', 'app.rex', 'app.term', 'application.claude']],
+  ['Week 2', ['chrome.search-tabs', 'clipboard.history', 'todoist.quick-add', 'capture.save', 'gemini.speak']],
+  ['Week 3', ['rect.D', 'rect.F', 'rect.G', 'gemini.share', 'gemini.mini']],
+];
+
+const GESTURES = 'Gestures'; // Layer for shortcuts made of modifier keys alone, such as "Hold fn"
+
+const MODE = { RECALL: 'recall', MATCH: 'match', ALIAS: 'alias' };
+
+const WINDOWS = 'Windows'; // Group that shows the window arrangements
+
+const FRAME_GRID = { COLUMNS: 24, ROWS: 12 }; // Magnet's grid for custom window positions
+
+const MODIFIERS = ['Hyper', 'Control', 'Option', 'Shift', 'Cmd'];
+
+const SYMBOLS = {
+  Shift: '⇧',
+  Cmd: '⌘',
+  'Right Cmd': 'right ⌘',
+  Caps: 'caps lock',
+  Option: '⌥',
+  Control: '⌃',
+  Enter: 'return',
+  Delete: 'delete',
+  Left: '←',
+  Right: '→',
+  Up: '↑',
+  Down: '↓',
+};
+
+// [key, width in key units, legend when it differs from the key]
+const KEY_ROWS = [
+  [...'`1234567890-='].map((key) => [key, 1]).concat([['Delete', 1.5, 'delete']]),
+  [['Tab', 1.5, 'tab'], ...[...'QWERTYUIOP[]\\'].map((key) => [key, 1])],
+  [['Caps', 1.75, 'caps lock'], ...[..."ASDFGHJKL;'"].map((key) => [key, 1]), ['Enter', 1.75, 'return']],
+  [['Shift', 2.25, '⇧ shift'], ...[...'ZXCVBNM,./'].map((key) => [key, 1]), ['Shift', 2.25, '⇧ shift']],
+  [
+    ['fn', 1],
+    ['Control', 1, '⌃ control'],
+    ['Option', 1, '⌥ option'],
+    ['Cmd', 1.25, '⌘ command'],
+    ['Space', 5, 'space'],
+    ['Right Cmd', 1.25, '⌘ command'],
+    ['Option', 1, '⌥ option'],
+    ['Left', 1, '←'],
+    ['Up', 1, '↑'],
+    ['Down', 1, '↓'],
+    ['Right', 1, '→'],
+  ],
+];
+
+const TIPS = {
+  'Week 1': 'Use only these five until you stop thinking about them. If you reach for the Dock or ⌘Tab, go back and use the key.',
+  'Week 2': 'Finding, saving and speaking.',
+  'Week 3': 'Arrange windows, then ask Gemini about them.',
+  Gemini: 'Select text, hold fn and say “make this shorter”. Or press both ⌘ keys on a ticket and ask for a reply.',
+  [WINDOWS]: 'Focus a window, then hold ⌃⌥. D F G are thirds. One row up, E R T are two thirds.',
+  Chrome: 'Hyper E finds a tab from any app. ⇧⌘A does the same inside Chrome.',
+  Vimium: 'Use these outside text fields.',
+  Todoist: 'Hyper N adds a task and Hyper S saves the page at once. Add Shift to open Todoist, or to write a note with the page.',
+  'Capture & audio': 'Double-tap right ⌘ to dictate word for word. Hold fn to have Gemini tidy what you say.',
+  'Web & files': 'Press ⌘ Space, type the alias, then Return.',
+  Development: 'Vim keys work in Normal mode. Tap Caps Lock to leave Insert mode.',
+};
+
+// Window arrangements for the ultrawide: [icon, key held with Control + Option, width in sixths]
+const RECIPES = [
+  { title: 'Three equal windows', panes: [['chrome', 'D', 2], ['cursor', 'F', 2], ['rex', 'G', 2]] },
+  { title: 'Wide editor, left', panes: [['cursor', 'E', 4], ['rex', 'G', 2]] },
+  { title: 'Wide editor, right', panes: [['chrome', 'D', 2], ['cursor', 'T', 4]] },
+  { title: 'Centred editor', panes: [['chrome', '1', 1], ['cursor', 'R', 4], ['rex', '6', 1]] },
+];
