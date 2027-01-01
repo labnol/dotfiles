@@ -158,7 +158,8 @@
   // that work here.
   "chat.disableAIFeatures": true,
 
-  // Text size in chat. The Claude Code extension uses these two as well.
+  // Text size in the Claude Code extension, which reads VS Code's chat font
+  // settings.
   "chat.fontSize": 14,
   "chat.editor.fontSize": 14,
 

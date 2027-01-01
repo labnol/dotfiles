@@ -4,9 +4,14 @@
 // Goes to ~/Library/Application Support/Antigravity IDE/User/settings.json
 // The Markdown section is tuned for writing docs in an Astro Starlight site.
 //
-// Antigravity IDE is built on an older VS Code than the one vscode-settings.jsonc
-// is written for, so two settings differ: the import-update setting has its older
-// names, and .md files open as source because there is no rich Markdown editor.
+// What differs from vscode-settings.jsonc:
+// - Antigravity IDE is built on an older VS Code, so the import-update setting
+//   has its older names, and .md files open as source because there is no rich
+//   Markdown editor.
+// - It has its own agent in place of Copilot, so the settings that turn off
+//   VS Code's built-in AI and suggest search keywords are left out.
+// - It adds one setting, for links that other apps open in the editor (see
+//   "Files and search").
 {
   // ---------------------------------------------------------------------------
   // Editor
@@ -129,7 +134,9 @@
   // Don't suggest extensions based on the files you open.
   "extensions.ignoreRecommendations": true,
 
-  // Open file:// links without asking each time.
+  // Don't ask before another app opens a file or folder in the editor through
+  // an antigravity-ide:// link. The prompt is a safety check, so leave this
+  // line out if you'd like to keep it.
   "security.promptForLocalFileProtocolHandling": false,
 
   // ---------------------------------------------------------------------------
@@ -153,7 +160,8 @@
   // AI
   // ---------------------------------------------------------------------------
 
-  // Text size in the Claude Code extension.
+  // Text size in the Claude Code extension, which reads VS Code's chat font
+  // settings.
   "chat.fontSize": 14,
   "chat.editor.fontSize": 14,
 
