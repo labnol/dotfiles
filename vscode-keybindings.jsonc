@@ -1,0 +1,20 @@
+// VS Code keyboard shortcuts. The same file works in Cursor and Antigravity IDE
+// when the Claude Code extension is installed.
+//
+// Goes to ~/Library/Application Support/Code/User/keybindings.json
+[
+  // Shift+Enter in the terminal starts a new line in Claude Code instead of
+  // sending the message.
+  {
+    "key": "shift+enter",
+    "command": "workbench.action.terminal.sendSequence",
+    "args": { "text": "\u001b\r" },
+    "when": "terminalFocus"
+  },
+
+  // Cmd+Shift+0 opens Claude Code in the side bar.
+  {
+    "key": "shift+cmd+0",
+    "command": "claude-vscode.sidebar.open"
+  }
+]

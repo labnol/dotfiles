@@ -22,16 +22,32 @@
     "editor.defaultFormatter": "esbenp.prettier-vscode"
   },
 
+  // Apply ESLint's automatic fixes on Cmd-S, but not on auto save. Needs the
+  // ESLint extension.
+  "editor.codeActionsOnSave": {
+    "source.fixAll.eslint": "explicit"
+  },
+
+  // When you move or rename a JavaScript or TypeScript file, update the imports
+  // that point to it without asking.
+  "js/ts.updateImportsOnFileMove.enabled": "always",
+
+  // Keep diffs side by side, even when the editor is narrow.
+  "diffEditor.renderSideBySide": true,
+  "diffEditor.useInlineViewWhenSpaceIsLimited": false,
+
   // Show small changes inside the line in inline diffs, not as whole changed lines.
   "diffEditor.experimental.useTrueInlineView": true,
+
+  // Don't switch the editor to screen reader mode.
+  "editor.accessibilitySupport": "off",
 
   // ---------------------------------------------------------------------------
   // Look
   // ---------------------------------------------------------------------------
 
-  // Needs the Dracula Official extension.
-  "workbench.colorTheme": "Dracula Theme",
-  "workbench.iconTheme": "vscode-modern-icons",
+  // The built-in Minimal file icons, with the default color theme.
+  "workbench.iconTheme": "vs-minimal",
 
   // Font for the Markdown preview (Cmd-Shift-V).
   "markdown.preview.fontFamily": "\"Google Sans Code\",-apple-system, BlinkMacSystemFont, 'Segoe WPC', 'Segoe UI', system-ui, 'Ubuntu', 'Droid Sans', sans-serif",
@@ -39,6 +55,13 @@
   // ---------------------------------------------------------------------------
   // Markdown and MDX: a quieter editor for writing prose
   // ---------------------------------------------------------------------------
+
+  // Open .md files in the rich Markdown editor, which shows formatted text as
+  // you type. To see the source, use "Reopen Editor With..." and pick Text
+  // Editor. The [markdown] settings below apply to that source view.
+  "workbench.editorAssociations": {
+    "*.md": "vscode.markdown.editor"
+  },
 
   "[markdown]": {
     // Hide the code-editor chrome: line numbers, fold arrows, the left margin
@@ -48,8 +71,8 @@
     "editor.glyphMargin": false,
     "editor.guides.indentation": false,
 
-    // Bigger text with more space between lines, for reading paragraphs.
-    "editor.fontSize": 16,
+    // The same text size as code, with more space between lines.
+    "editor.fontSize": 14,
     "editor.lineHeight": 1.7,
 
     // Wrap at 90 characters, or at the window edge if that comes first.
@@ -59,10 +82,11 @@
     // No highlight band on the line with the cursor.
     "editor.renderLineHighlight": "none",
 
-    // No word-suggestion popup while typing, so it doesn't fight AI suggestions.
+    // No word-suggestion popup while typing.
     "editor.quickSuggestions": { "other": false, "comments": false, "strings": false },
 
     // Type a snippet's prefix (shot, tip, note) and press Tab to expand it.
+    // The snippets are in docs.code-snippets.
     "editor.tabCompletion": "onlySnippets"
   },
   // Same as [markdown], for .mdx files. Needs the MDX extension.
@@ -71,7 +95,7 @@
     "editor.folding": false,
     "editor.glyphMargin": false,
     "editor.guides.indentation": false,
-    "editor.fontSize": 16,
+    "editor.fontSize": 14,
     "editor.lineHeight": 1.7,
     "editor.wordWrap": "bounded",
     "editor.wordWrapColumn": 90,
@@ -80,10 +104,6 @@
     "editor.tabCompletion": "onlySnippets"
   },
 
-  // Paste a screenshot into a .md file and it's saved to images/ next to the
-  // doc, with the ![](images/...) link written for you.
-  "markdown.copyFiles.destination": { "**/*.md": "images/" },
-
   // Underline broken image paths and #heading links. Links starting with /
   // are site URLs, not files, so they're skipped.
   "markdown.validate.enabled": true,
@@ -91,9 +111,6 @@
 
   // When you move or rename a .md file or image, offer to fix links to it.
   "markdown.updateLinksOnFileMove.enabled": "prompt",
-
-  // Spell check only Markdown and MDX, not code. Needs Code Spell Checker.
-  "cSpell.enabledFileTypes": { "*": false, "markdown": true, "mdx": true },
 
   // ---------------------------------------------------------------------------
   // Files and search
@@ -109,9 +126,6 @@
 
   // Suggest keywords in the Search view as you type.
   "search.searchView.keywordSuggestions": true,
-
-  // Don't ask before pasting files copied in Finder into the file explorer.
-  "explorer.confirmPasteNative": false,
 
   // Open Ghostty for "Open in External Terminal".
   "terminal.external.osxExec": "Ghostty.app",
@@ -140,34 +154,20 @@
   // AI
   // ---------------------------------------------------------------------------
 
-  // Copilot suggestions everywhere, including Markdown (off by default), but
-  // not in plain text files or commit messages.
-  "github.copilot.enable": { "*": true, "plaintext": false, "markdown": true, "scminput": false },
+  // Turn off Copilot and the rest of VS Code's built-in AI. Claude Code does
+  // that work here.
+  "chat.disableAIFeatures": true,
 
-  // Let Copilot Chat fetch these pages without asking each time.
-  "chat.tools.urls.autoApprove": {
-    "https://workspace.google.com": {
-      "approveRequest": true,
-      "approveResponse": false
-    },
-    "https://gsuite.google.com": {
-      "approveRequest": true,
-      "approveResponse": false
-    }
-  },
-  "chat.unifiedAgentsBar.enabled": true,
-  "workbench.experimental.share.enabled": true,
+  // Text size in the Claude Code extension, which reads VS Code's chat font
+  // settings.
+  "chat.fontSize": 14,
+  "chat.editor.fontSize": 14,
 
-  // Claude Code: open in a new editor tab, archive idle sessions after 7 days,
-  // Cmd-N for a new conversation, and no onboarding checklist.
-  "claudeCode.preferredLocation": "panel",
+  // Claude Code: open in the side bar with the new look, archive idle sessions
+  // after 7 days, Cmd-N for a new conversation, and no onboarding checklist.
+  "claudeCode.preferredLocation": "sidebar",
+  "claudeCode.newLook": true,
   "claudeCode.archiveInactiveSessions": 7,
   "claudeCode.enableNewConversationShortcut": true,
-  "claudeCode.hideOnboarding": true,
-
-  // Claude usage in the status bar: 5-hour and 7-day quota with reset time.
-  // No warning colors, and no usage history kept for trend lines.
-  "claude-usage-monitor.statusBarFormat": "{icon} 5h {5h.pct} ({5h.reset}) · 7d {7d.pct}",
-  "claude-usage-monitor.burnRate": false,
-  "claude-usage-monitor.statusBarIndicator": "none"
+  "claudeCode.hideOnboarding": true
 }

@@ -1,0 +1,49 @@
+// Snippets for writing docs pages in Markdown and MDX (Astro Starlight).
+// Type a prefix (shot, tip, note, steps, docpage) and press Tab.
+//
+// Goes to the snippets folder next to settings.json, for example
+// ~/Library/Application Support/Code/User/snippets/docs.code-snippets
+// Works in VS Code, Cursor and Antigravity IDE.
+{
+  "Screenshot": {
+    "scope": "markdown,mdx",
+    "prefix": "shot",
+    "body": "![${1:What the screen shows, naming the app and the highlighted control}](images/${2:page-step}.png \"${3:One short line on what to notice}\")",
+  },
+  "Tip": {
+    "scope": "markdown,mdx",
+    "prefix": "tip",
+    "body": [":::tip", "$0", ":::"],
+  },
+  "Note": {
+    "scope": "markdown,mdx",
+    "prefix": "note",
+    "body": [":::note", "$0", ":::"],
+  },
+  "Steps": {
+    "scope": "mdx",
+    "prefix": "steps",
+    "body": ["<Steps>", "", "1. $1", "", "2. $2", "", "</Steps>"],
+  },
+  "Doc page": {
+    "scope": "mdx",
+    "prefix": "docpage",
+    "body": [
+      "---",
+      "title: How to ${1:do the thing the reader came for}",
+      "description: ${2:One sentence that would make sense as a search result.}",
+      "slug: mail-merge/${3:slug}",
+      "sidebar:",
+      "  label: ${4:Short label}",
+      "---",
+      "",
+      "import { Steps } from \"@astrojs/starlight/components\";",
+      "",
+      "$0",
+      "",
+      "## Things to Know",
+      "",
+      "1. ",
+    ],
+  },
+}
